@@ -1,122 +1,60 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Suspense, lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
 
-function App() {
-  const [count, setCount] = useState(0)
+const HomePage = lazy(() => import('./pages/HomePage.jsx'));
+const AboutPage = lazy(() => import('./pages/AboutPage.jsx'));
+const MembersPage = lazy(() => import('./pages/MembersPage.jsx'));
+const MemberDetailPage = lazy(() => import('./pages/MemberDetailPage.jsx'));
+const RecognitionsPage = lazy(() => import('./pages/RecognitionsPage.jsx'));
+const DojosPage = lazy(() => import('./pages/DojosPage.jsx'));
+const DojoDetailPage = lazy(() => import('./pages/DojoDetailPage.jsx'));
+const AchievementsPage = lazy(() => import('./pages/AchievementsPage.jsx'));
+const NewsPage = lazy(() => import('./pages/NewsPage.jsx'));
+const NewsDetailPage = lazy(() => import('./pages/NewsDetailPage.jsx'));
+const EventsPage = lazy(() => import('./pages/EventsPage.jsx'));
+const EventDetailPage = lazy(() => import('./pages/EventDetailPage.jsx'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
+const AlbumDetailPage = lazy(() => import('./pages/AlbumDetailPage.jsx'));
+const ContactPage = lazy(() => import('./pages/ContactPage.jsx'));
+const FaqsPage = lazy(() => import('./pages/FaqsPage.jsx'));
+const TestimonialsPage = lazy(() => import('./pages/TestimonialsPage.jsx'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 
+function RouteFallback() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Aprajita Kumari</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div className="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background flex items-center justify-center">
+      <span className="text-label-lg uppercase tracking-widest text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Loading…
+      </span>
+    </div>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about-us" element={<AboutPage />} />
+        <Route path="/about-us/members" element={<MembersPage />} />
+        <Route path="/about-us/members/:slug" element={<MemberDetailPage />} />
+        <Route path="/about-us/recognitions" element={<RecognitionsPage />} />
+        <Route path="/dojos" element={<DojosPage />} />
+        <Route path="/dojos/:slug" element={<DojoDetailPage />} />
+        <Route path="/achievements" element={<AchievementsPage />} />
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/news/:slug" element={<NewsDetailPage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/events/:slug" element={<EventDetailPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/gallery/:slug" element={<AlbumDetailPage />} />
+        <Route path="/contact-us" element={<ContactPage />} />
+        <Route path="/faqs" element={<FaqsPage />} />
+        <Route path="/testimonials" element={<TestimonialsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
+  );
+}
+
+export default App;
