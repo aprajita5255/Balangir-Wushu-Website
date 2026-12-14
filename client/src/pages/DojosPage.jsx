@@ -4,13 +4,13 @@ import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { DISTRICT_CENTRES, DOJOS_LIST, TOWN_LOCALITIES } from '../data/dojosData';
+import { ErrorBanner, SkeletonGrid } from '../components/common/LoadingState';
+import { getDojos, getTownLocalities, getDistrictCentres } from '../services/dojos';
 
 export default function DojosPage() {
   useDocumentTitle('Dojos & Training Centres');
-  const { data } = useFetch(() => publicApi.getDojos().catch(() => null), []);
-  const dojos = data?.dojos?.length ? data.dojos : DOJOS_LIST;
+  const { data, loading, error, reload } = useFetch(() => getDojos(), []);
+  const dojos = data?.dojos || [];
 
   const [search, setSearch] = useState('');
   const [location, setLocation] = useState('');
@@ -33,6 +33,31 @@ export default function DojosPage() {
     const step = Math.max(292, Math.floor(track.clientWidth * 0.75));
     track.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
+
+  const townLocalities = getTownLocalities();
+  const districtCentres = getDistrictCentres();
+
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-8">
+          <BackChevron fallbackTo="/" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-8">
+          <BackChevron fallbackTo="/" />
+          <SkeletonGrid count={3} />
+        </main>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
@@ -129,14 +154,14 @@ export default function DojosPage() {
               >
                 <option value="">All Areas</option>
                 <optgroup label="BALANGIR TOWN LOCALITIES">
-                  {TOWN_LOCALITIES.map((loc) => (
+                  {townLocalities.map((loc) => (
                     <option key={loc} value={loc}>
                       {loc}
                     </option>
                   ))}
                 </optgroup>
                 <optgroup label="OTHER DISTRICT CENTRES">
-                  {DISTRICT_CENTRES.map((loc) => (
+                  {districtCentres.map((loc) => (
                     <option key={loc} value={loc}>
                       {loc}
                     </option>

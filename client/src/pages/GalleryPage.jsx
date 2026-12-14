@@ -6,8 +6,8 @@ import LightboxModal from '../components/common/LightboxModal';
 import VideoModal from '../components/common/VideoModal';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { FEATURED_CAROUSEL_PHOTOS, GALLERY_ALBUMS, VIDEO_GALLERY } from '../data/galleryData';
+import { ErrorBanner } from '../components/common/LoadingState';
+import { getGallery } from '../services/gallery';
 
 function getStepPx() {
   const w = window.innerWidth;
@@ -18,10 +18,10 @@ function getStepPx() {
 
 export default function GalleryPage() {
   useDocumentTitle('Gallery');
-  const { data } = useFetch(() => publicApi.getGallery().catch(() => null), []);
-  const photos = data?.featuredPhotos?.length ? data.featuredPhotos : FEATURED_CAROUSEL_PHOTOS;
-  const albums = data?.albums?.length ? data.albums : GALLERY_ALBUMS;
-  const videos = data?.videos?.length ? data.videos : VIDEO_GALLERY;
+  const { data, loading, error, reload } = useFetch(() => getGallery(), []);
+  const photos = data?.featuredPhotos || [];
+  const albums = data?.albums || [];
+  const videos = data?.videos || [];
 
   const [activeIndex, setActiveIndex] = useState(2);
   const [step, setStep] = useState(getStepPx);
@@ -34,6 +34,35 @@ export default function GalleryPage() {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 w-full flex flex-col gap-12 pt-6 pb-10">
+          <div className="max-w-7xl w-full mx-auto px-6">
+            <BackChevron fallbackTo="/" className="-mb-8" />
+          </div>
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 w-full flex flex-col gap-12 pt-6 pb-10">
+          <div className="max-w-7xl w-full mx-auto px-6">
+            <BackChevron fallbackTo="/" className="-mb-8" />
+            <div className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col gap-4">
+              <div className="h-4 w-1/3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high animate-pulse" />
+              <div className="h-4 w-1/2 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high animate-pulse" />
+            </div>
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
 
   const total = photos.length;
   const effectiveActiveIndex = activeIndex < total ? activeIndex : 0;
@@ -216,6 +245,19 @@ export default function GalleryPage() {
                 </footer>
               </article>
             ))}
+            {albums.length === 0 && (
+              <section className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-8 sm:p-12 text-center flex flex-col items-center gap-3">
+                <span
+                  className="material-symbols-outlined text-4xl text-light-crimson-text dark:text-dark-crimson-text"
+                  aria-hidden="true"
+                >
+                  photo_library
+                </span>
+                <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  No photo albums available yet.
+                </p>
+              </section>
+            )}
           </div>
         </section>
 
@@ -295,22 +337,35 @@ export default function GalleryPage() {
                 </footer>
               </article>
             ))}
+            {videos.length === 0 && (
+              <section className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-8 sm:p-12 text-center flex flex-col items-center gap-3">
+                <span
+                  className="material-symbols-outlined text-4xl text-light-crimson-text dark:text-dark-crimson-text"
+                  aria-hidden="true"
+                >
+                  play_circle
+                </span>
+                <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  No video highlights available yet.
+                </p>
+              </section>
+            )}
           </div>
         </section>
-      </main>
 
-      <LightboxModal
-        isOpen={lightboxOpen}
-        items={photos}
-        currentIndex={lightboxIndex}
-        onClose={() => setLightboxOpen(false)}
-        onChangeIndex={(idx) => {
-          setLightboxIndex(idx);
-          setActiveIndex(idx);
-        }}
-        ariaLabel="Featured photograph viewer"
-      />
-      <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
+        <LightboxModal
+          isOpen={lightboxOpen}
+          items={photos}
+          currentIndex={lightboxIndex}
+          onClose={() => setLightboxOpen(false)}
+          onChangeIndex={(idx) => {
+            setLightboxIndex(idx);
+            setActiveIndex(idx);
+          }}
+          ariaLabel="Featured photograph viewer"
+        />
+        <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
+      </main>
     </PageShell>
   );
 }

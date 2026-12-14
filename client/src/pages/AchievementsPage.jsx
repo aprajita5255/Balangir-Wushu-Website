@@ -4,8 +4,8 @@ import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { ACHIEVEMENTS_LIST, computeMedalStats } from '../data/achievementsData';
+import { ErrorBanner } from '../components/common/LoadingState';
+import { getAchievements, computeMedalStats } from '../services/achievements';
 
 const LEVEL_TABS = [
   { key: 'all', label: 'ALL' },
@@ -17,8 +17,8 @@ const LEVEL_TABS = [
 
 export default function AchievementsPage() {
   useDocumentTitle('Achievements');
-  const { data } = useFetch(() => publicApi.getAchievements().catch(() => null), []);
-  const records = data?.achievements?.length ? data.achievements : ACHIEVEMENTS_LIST;
+  const { data, loading, error, reload } = useFetch(() => getAchievements(), []);
+  const records = data?.achievements || [];
 
   const [filter, setFilter] = useState('all');
   const [selectedAch, setSelectedAch] = useState(null);
@@ -32,10 +32,7 @@ export default function AchievementsPage() {
     return records.filter((r) => r.level === filter);
   }, [records, filter]);
 
-  const stats = useMemo(() => {
-    if (data?.stats) return data.stats;
-    return computeMedalStats(records);
-  }, [data, records]);
+  const stats = useMemo(() => computeMedalStats(records), [records]);
 
   useEffect(() => {
     if (!selectedAch) return;
@@ -45,6 +42,38 @@ export default function AchievementsPage() {
     document.addEventListener('keydown', onEsc);
     return () => document.removeEventListener('keydown', onEsc);
   }, [selectedAch]);
+
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-10 flex flex-col gap-8">
+          <BackChevron fallbackTo="/" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-10 flex flex-col gap-8">
+          <BackChevron fallbackTo="/" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div
+                key={i}
+                className="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-background px-4 py-3 flex flex-col gap-0.5"
+              >
+                <div className="h-6 w-12 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+                <div className="h-4 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+              </div>
+            ))}
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
@@ -215,64 +244,64 @@ export default function AchievementsPage() {
             </span>
           </Link>
         </section>
-      </main>
 
-      {/* Achievement Detail Modal */}
-      {selectedAch && (
-        <div
-          id="achievement-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="ach-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedAch(null);
-          }}
-          className="bdwa-modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-        >
-          <div className="bdwa-modal-panel relative w-full max-w-2xl rounded-md border border-crimson-outline bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface overflow-hidden shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setSelectedAch(null)}
-              aria-label="Close achievement details"
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline bg-light-surface/90 dark:bg-black/80 flex items-center justify-center hover:border-primary"
-            >
-              <span className="material-symbols-outlined text-xl" aria-hidden="true">
-                close
-              </span>
-            </button>
-            <img
-              src={selectedAch.photo || '/assets/images/wushu/taolu-showcase.jpg'}
-              alt={selectedAch.competitionName}
-              className="w-full h-64 sm:h-72 object-cover"
-            />
-            <div className="p-6 sm:p-8 flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="px-3 py-1 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-sm uppercase tracking-wider">
-                  {selectedAch.level} · {selectedAch.ageGroup}
+        {/* Achievement Detail Modal */}
+        {selectedAch && (
+          <div
+            id="achievement-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ach-modal-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedAch(null);
+            }}
+            className="bdwa-modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          >
+            <div className="bdwa-modal-panel relative w-full max-w-2xl rounded-md border border-crimson-outline bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface overflow-hidden shadow-2xl">
+              <button
+                type="button"
+                onClick={() => setSelectedAch(null)}
+                aria-label="Close achievement details"
+                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline bg-light-surface/90 dark:bg-black/80 flex items-center justify-center hover:border-primary"
+              >
+                <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                  close
                 </span>
-                <span className="text-body-sm text-light-crimson-text dark:text-dark-crimson-text font-semibold">
-                  {selectedAch.year}
-                </span>
+              </button>
+              <img
+                src={selectedAch.photo || '/assets/images/wushu/taolu-showcase.jpg'}
+                alt={selectedAch.competitionName}
+                className="w-full h-64 sm:h-72 object-cover"
+              />
+              <div className="p-6 sm:p-8 flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-3 py-1 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-sm uppercase tracking-wider">
+                    {selectedAch.level} · {selectedAch.ageGroup}
+                  </span>
+                  <span className="text-body-sm text-light-crimson-text dark:text-dark-crimson-text font-semibold">
+                    {selectedAch.year}
+                  </span>
+                </div>
+                <h2 id="ach-modal-title" className="font-title text-headline-md">
+                  {selectedAch.athleteName}
+                </h2>
+                <p className="text-body-md font-semibold text-light-crimson-text dark:text-dark-crimson-text">
+                  {selectedAch.achievementTitle} ({selectedAch.medal})
+                </p>
+                <p className="text-body-sm font-medium">
+                  {selectedAch.competitionName}
+                  {selectedAch.competitionLocation ? ` · ${selectedAch.competitionLocation}` : ''}
+                </p>
+                <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pt-1">
+                  {selectedAch.fullAchievementStory ||
+                    selectedAch.fullStory ||
+                    selectedAch.shortDescription}
+                </p>
               </div>
-              <h2 id="ach-modal-title" className="font-title text-headline-md">
-                {selectedAch.athleteName}
-              </h2>
-              <p className="text-body-md font-semibold text-light-crimson-text dark:text-dark-crimson-text">
-                {selectedAch.achievementTitle} ({selectedAch.medal})
-              </p>
-              <p className="text-body-sm font-medium">
-                {selectedAch.competitionName}
-                {selectedAch.competitionLocation ? ` · ${selectedAch.competitionLocation}` : ''}
-              </p>
-              <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pt-1">
-                {selectedAch.fullAchievementStory ||
-                  selectedAch.fullStory ||
-                  selectedAch.shortDescription}
-              </p>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </main>
     </PageShell>
   );
 }

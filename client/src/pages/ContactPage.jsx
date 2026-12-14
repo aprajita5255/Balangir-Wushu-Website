@@ -5,8 +5,8 @@ import 'leaflet/dist/leaflet.css';
 import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { ENQUIRY_TOPICS } from '../data/communityData';
-import { SITE_CONFIG } from '../data/siteData';
+import { getEnquiryTopics } from '../services/community';
+import { getSiteConfig } from '../services/site';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+]?[\d\s-]{10,15}$/;
@@ -28,8 +28,10 @@ function validate(values) {
 export default function ContactPage() {
   useDocumentTitle('Contact Us');
   const [searchParams] = useSearchParams();
+  const siteConfig = getSiteConfig();
+  const enquiryTopics = getEnquiryTopics();
   const topicParam = searchParams.get('topic') || '';
-  const initialTopic = ENQUIRY_TOPICS.includes(topicParam) ? topicParam : 'General';
+  const initialTopic = enquiryTopics.includes(topicParam) ? topicParam : 'General';
 
   const [values, setValues] = useState({
     fullName: '',
@@ -45,7 +47,7 @@ export default function ContactPage() {
   const mapRef = useRef(null);
 
   useEffect(() => {
-    const { lat, lng } = SITE_CONFIG.coordinates;
+    const { lat, lng } = siteConfig.coordinates;
     let map;
     let tileErrors = 0;
     let usingFallback = false;
@@ -85,7 +87,7 @@ export default function ContactPage() {
       L.marker([lat, lng], { icon: pinIcon })
         .addTo(map)
         .bindPopup(
-          `<div style="min-width:190px;line-height:1.45;"><strong style="display:block;font-size:14px;margin-bottom:4px;">${SITE_CONFIG.associationName}</strong><span style="font-size:12px;opacity:0.85;">${SITE_CONFIG.address}</span></div>`
+          `<div style="min-width:190px;line-height:1.45;"><strong style="display:block;font-size:14px;margin-bottom:4px;">${siteConfig.associationName}</strong><span style="font-size:12px;opacity:0.85;">${siteConfig.address}</span></div>`
         );
       const timer = setTimeout(() => map.invalidateSize(), 200);
       return () => {
@@ -96,7 +98,7 @@ export default function ContactPage() {
       queueMicrotask(() => setMapStatus('error'));
       return undefined;
     }
-  }, []);
+  }, [siteConfig]);
 
   const update = (field) => (e) => {
     setValues((prev) => ({ ...prev, [field]: e.target.value }));
@@ -123,7 +125,7 @@ export default function ContactPage() {
       </span>
     ) : null;
 
-  const { lat, lng } = SITE_CONFIG.coordinates;
+  const { lat, lng } = siteConfig.coordinates;
 
   return (
     <PageShell>
@@ -156,9 +158,9 @@ export default function ContactPage() {
                     location_on
                   </span>
                   <span>
-                    {SITE_CONFIG.associationName}
+                    {siteConfig.associationName}
                     <br />
-                    {SITE_CONFIG.address}
+                    {siteConfig.address}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -168,7 +170,7 @@ export default function ContactPage() {
                   >
                     call
                   </span>
-                  <span>{SITE_CONFIG.phone}</span>
+                  <span>{siteConfig.phone}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span
@@ -177,7 +179,7 @@ export default function ContactPage() {
                   >
                     mail
                   </span>
-                  <span>{SITE_CONFIG.email}</span>
+                  <span>{siteConfig.email}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span
@@ -186,7 +188,7 @@ export default function ContactPage() {
                   >
                     schedule
                   </span>
-                  <span>{SITE_CONFIG.officeHours}</span>
+                  <span>{siteConfig.officeHours}</span>
                 </div>
               </div>
             </div>
@@ -252,7 +254,7 @@ export default function ContactPage() {
                   aria-label="Enquiry topic"
                   className={INPUT_CLASS}
                 >
-                  {ENQUIRY_TOPICS.map((topic) => (
+                  {enquiryTopics.map((topic) => (
                     <option key={topic} value={topic}>
                       {topic}
                     </option>
@@ -313,12 +315,12 @@ export default function ContactPage() {
                 LOCATION
               </span>
               <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Plus Code: {SITE_CONFIG.plusCode}
+                Plus Code: {siteConfig.plusCode}
               </span>
             </div>
-            <h2 className="font-title text-headline-sm">{SITE_CONFIG.associationName}</h2>
+            <h2 className="font-title text-headline-sm">{siteConfig.associationName}</h2>
             <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              {SITE_CONFIG.address}
+              {siteConfig.address}
             </p>
 
             <div className="relative w-full h-80 rounded-DEFAULT overflow-hidden border border-light-outline-variant dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
@@ -344,7 +346,7 @@ export default function ContactPage() {
             </div>
 
             <a
-              href={SITE_CONFIG.mapLink}
+              href={siteConfig.mapLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-primary text-on-primary font-body text-label-lg font-medium hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary w-fit"

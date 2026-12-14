@@ -4,20 +4,15 @@ import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import {
-  ANNOUNCEMENTS_NOTICES,
-  NEWS_ARTICLES,
-  NEWS_CATEGORIES,
-  NEWS_OTHER_CATEGORIES,
-} from '../data/newsData';
+import { ErrorBanner } from '../components/common/LoadingState';
+import { getNews, getNewsCategories, getNewsOtherCategories } from '../services/news';
 
 export default function NewsPage() {
   useDocumentTitle('News');
   const navigate = useNavigate();
-  const { data } = useFetch(() => publicApi.getNews().catch(() => null), []);
-  const articles = data?.articles?.length ? data.articles : NEWS_ARTICLES;
-  const notices = data?.notices?.length ? data.notices : ANNOUNCEMENTS_NOTICES;
+  const { data, loading, error, reload } = useFetch(() => getNews(), []);
+  const articles = data?.articles || [];
+  const notices = data?.notices || [];
 
   const [category, setCategory] = useState('all');
   const [othersOpen, setOthersOpen] = useState(false);
@@ -40,7 +35,7 @@ export default function NewsPage() {
     };
   }, []);
 
-  const isOtherActive = NEWS_OTHER_CATEGORIES.some((c) => c.key === category);
+  const isOtherActive = getNewsOtherCategories().some((c) => c.key === category);
 
   const filtered = useMemo(() => {
     if (category === 'all') return articles;
@@ -87,6 +82,33 @@ export default function NewsPage() {
     active
       ? 'px-4 py-1.5 rounded-full border border-primary bg-primary/15 text-light-on-surface dark:text-dark-on-surface text-label-sm uppercase tracking-wider transition-colors duration-state-change'
       : 'px-4 py-1.5 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-light-on-surface dark:text-dark-on-surface text-label-sm uppercase tracking-wider hover:bg-primary/15 transition-colors duration-state-change';
+
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-12">
+          <BackChevron fallbackTo="/" className="-mb-8" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-12">
+          <BackChevron fallbackTo="/" className="-mb-8" />
+          <div className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 flex flex-col gap-4">
+            <div className="h-4 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-6 w-1/2 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
+
+  const newsCategories = getNewsCategories();
 
   return (
     <PageShell>
@@ -169,7 +191,7 @@ export default function NewsPage() {
 
         {/* D. News Categories */}
         <section className="flex flex-wrap items-center gap-2.5" aria-label="News categories">
-          {NEWS_CATEGORIES.map((cat) => (
+          {newsCategories.map((cat) => (
             <button
               key={cat.key}
               type="button"
@@ -210,7 +232,7 @@ export default function NewsPage() {
                 role="menu"
                 className="absolute left-0 mt-2 w-48 rounded-DEFAULT border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container py-1 z-30 shadow-lg"
               >
-                {NEWS_OTHER_CATEGORIES.map((opt) => (
+                {getNewsOtherCategories().map((opt) => (
                   <button
                     key={opt.key}
                     type="button"

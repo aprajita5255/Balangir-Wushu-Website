@@ -5,18 +5,43 @@ import BackChevron from '../components/layout/BackChevron';
 import LightboxModal from '../components/common/LightboxModal';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { GALLERY_ALBUMS } from '../data/galleryData';
+import { ErrorBanner } from '../components/common/LoadingState';
+import { getAlbumBySlug } from '../services/gallery';
 
 export default function AlbumDetailPage() {
   const { slug } = useParams();
   useDocumentTitle('Gallery Album');
-  const { data } = useFetch(() => publicApi.getAlbumBySlug(slug).catch(() => null), [slug]);
+  const { data, loading, error, reload } = useFetch(() => getAlbumBySlug(slug), [slug]);
 
-  const fallback = GALLERY_ALBUMS.find((a) => a.slug === slug) || null;
-  const album = data?.album || fallback;
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-8">
+          <BackChevron fallbackTo="/gallery" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-8">
+          <BackChevron fallbackTo="/gallery" />
+          <div className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col gap-4">
+            <div className="h-4 w-1/3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high animate-pulse" />
+            <div className="h-4 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high animate-pulse" />
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
+
+  const album = data?.album || null;
 
   if (!album) {
     return (
@@ -127,16 +152,16 @@ export default function AlbumDetailPage() {
             </button>
           ))}
         </section>
-      </main>
 
-      <LightboxModal
-        isOpen={lightboxOpen}
-        items={items}
-        currentIndex={lightboxIndex}
-        onClose={() => setLightboxOpen(false)}
-        onChangeIndex={setLightboxIndex}
-        ariaLabel={`${album.albumName} photo viewer`}
-      />
+        <LightboxModal
+          isOpen={lightboxOpen}
+          items={items}
+          currentIndex={lightboxIndex}
+          onClose={() => setLightboxOpen(false)}
+          onChangeIndex={setLightboxIndex}
+          ariaLabel={`${album.albumName} photo viewer`}
+        />
+      </main>
     </PageShell>
   );
 }
