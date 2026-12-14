@@ -116,3 +116,18 @@ The **Website Data Fields** document is the authority for all content schemas:
 - **Milestone 0 (Project Foundation, Documentation & Architecture):** Completed — verified with `npm run check` from `client/` (oxlint, ESLint, Prettier, Vitest, Vite build)
 - **Milestone 1 (Complete Public Visitor Website):** Completed — all Visitor routes implemented and tested (35 Vitest/RTL tests); `Admin Login` remains a disabled visual placeholder only
 - **Milestones 2–6:** **NOT STARTED — DO NOT BEGIN WITHOUT EXPLICIT USER APPROVAL.**
+
+## 9. Teach your agent — Git Workflow
+
+1. Never rewrite old commits.
+2. Create a separate task-specific branch for each fix or task.
+3. Do not work directly on `main`.
+4. Commit once per fix using a clear and meaningful commit message.
+5. Push the feature branch.
+6. Open a Pull Request into `main`.
+7. Fill in the Pull Request template.
+8. Ask a fresh agent session to review the Pull Request against AGENTS.md, following SOP Appendix B.
+9. Fix all findings before merging.
+10. Check the GitHub Actions tab and ensure CI is green.
+11. Never merge while required checks are failing.
+12. Merge only after the review and required checks are complete.
