@@ -48,3 +48,8 @@ export function getSiteConfig() {
 export function getHeroData() {
   return HERO_DATA;
 }
+
+export async function submitEnquiry(data) {
+  if (isPublicApiEnabled()) return publicApi.submitEnquiry(data);
+  throw new Error('API_DISABLED');
+}

@@ -24,3 +24,8 @@ export function getTestimonialCategories() {
 export function getEnquiryTopics() {
   return ENQUIRY_TOPICS;
 }
+
+export async function submitQuestion(data) {
+  if (isPublicApiEnabled()) return publicApi.submitQuestion(data);
+  throw new Error('API_DISABLED');
+}

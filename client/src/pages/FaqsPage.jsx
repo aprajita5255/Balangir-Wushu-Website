@@ -5,7 +5,8 @@ import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
 import { ErrorBanner } from '../components/common/LoadingState';
-import { getFaqs, getEnquiryTopics } from '../services/community';
+import { getFaqs, getEnquiryTopics, submitQuestion } from '../services/community';
+import { isPublicApiEnabled } from '../config/publicApiFlag';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const INPUT_CLASS =
@@ -28,23 +29,49 @@ export default function FaqsPage() {
   const [values, setValues] = useState({ name: '', email: '', topic: 'General', question: '' });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
+  const [showPreview, setShowPreview] = useState(false);
 
   const update = (field) => (e) => {
     setValues((prev) => ({ ...prev, [field]: e.target.value }));
     setSubmitted(false);
+    setShowPreview(false);
+    setSubmitError(null);
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = validate(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setSubmitted(false);
+      setShowPreview(false);
       return;
     }
-    setSubmitted(true);
-    setValues({ name: '', email: '', topic: 'General', question: '' });
+    setSubmitError(null);
+    setShowPreview(false);
+    setSubmitted(false);
+    if (!isPublicApiEnabled()) {
+      setShowPreview(true);
+      return;
+    }
+    setIsSending(true);
+    try {
+      await submitQuestion({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        topic: values.topic,
+        question: values.question.trim(),
+      });
+      setSubmitted(true);
+      setValues({ name: '', email: '', topic: 'General', question: '' });
+    } catch (err) {
+      setSubmitError(err.message || 'Submission failed. Please try again.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const fieldError = (name) =>
@@ -200,6 +227,7 @@ export default function FaqsPage() {
                 value={values.name}
                 onChange={update('name')}
                 placeholder="Enter your full name"
+                maxLength={100}
                 aria-invalid={Boolean(errors.name)}
                 className={INPUT_CLASS}
               />
@@ -213,6 +241,7 @@ export default function FaqsPage() {
                 value={values.email}
                 onChange={update('email')}
                 placeholder="you@example.com"
+                maxLength={254}
                 aria-invalid={Boolean(errors.email)}
                 className={INPUT_CLASS}
               />
@@ -245,6 +274,7 @@ export default function FaqsPage() {
               value={values.question}
               onChange={update('question')}
               placeholder="Write your question here..."
+              maxLength={2000}
               aria-invalid={Boolean(errors.question)}
               className={INPUT_CLASS}
             />
@@ -253,14 +283,29 @@ export default function FaqsPage() {
 
           <button
             type="submit"
+            disabled={isSending}
             className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-primary text-on-primary font-body text-label-lg font-medium hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary w-fit"
           >
-            <span>Submit Question</span>
+            {isSending ? 'Sending…' : 'Submit Question'}
             <span className="material-symbols-outlined text-lg" aria-hidden="true">
               send
             </span>
           </button>
 
+          {showPreview && (
+            <p
+              role="status"
+              className="text-body-sm text-light-crimson-text dark:text-dark-crimson-text"
+            >
+              Preview only: this form doesn't send messages yet. Please contact the association
+              directly.
+            </p>
+          )}
+          {submitError && (
+            <p role="alert" className="text-body-sm text-error">
+              {submitError}
+            </p>
+          )}
           {submitted && (
             <p
               role="status"

@@ -1,20 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { getEnquiryTopics } from '../services/community';
-import { getSiteConfig } from '../services/site';
-import { Eyebrow } from '../components/common/Eyebrow';
+import { getSiteConfig, submitEnquiry } from '../services/site';
 import { TextField } from '../components/common/TextField';
-import { PillButton } from '../components/common/PillButton';
-import { PrimaryButton } from '../components/common/PrimaryButton';
-
+import { ContactLocationCard } from '../components/contact/ContactLocationCard';
+import { isPublicApiEnabled } from '../config/publicApiFlag';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+]?[\d\s-]{10,15}$/;
-
 function validate(values) {
   const errors = {};
   if (values.fullName.trim().length < 3) errors.fullName = 'Please enter your full name.';
@@ -26,7 +21,6 @@ function validate(values) {
     errors.message = 'Please write a message of at least 10 characters.';
   return errors;
 }
-
 export default function ContactPage() {
   useDocumentTitle('Contact Us');
   const [searchParams] = useSearchParams();
@@ -45,90 +39,64 @@ export default function ContactPage() {
   });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
-  const [mapStatus, setMapStatus] = useState('loading');
-  const mapRef = useRef(null);
-
-  useEffect(() => {
-    const { lat, lng } = siteConfig.coordinates;
-    let map;
-    let tileErrors = 0;
-    let usingFallback = false;
-    try {
-      map = L.map('bdwa-map', { center: [lat, lng], zoom: 16, scrollWheelZoom: false });
-      mapRef.current = map;
-      const primaryTiles = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-        { maxZoom: 19, attribution: 'Tiles © Esri — OpenStreetMap contributors' }
-      );
-      const fallbackTiles = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap contributors',
-      });
-      const hideStatus = () => setMapStatus('ready');
-      primaryTiles.on('tileload', hideStatus);
-      primaryTiles.on('load', hideStatus);
-      primaryTiles.on('tileerror', () => {
-        tileErrors += 1;
-        if (tileErrors >= 3 && !usingFallback) {
-          usingFallback = true;
-          map.removeLayer(primaryTiles);
-          fallbackTiles.on('tileload', hideStatus);
-          fallbackTiles.on('load', hideStatus);
-          fallbackTiles.addTo(map);
-        }
-      });
-      primaryTiles.addTo(map);
-
-      const pinIcon = L.divIcon({
-        className: '',
-        html: '<div class="bdwa-map-pin"><span class="material-symbols-outlined text-lg" aria-hidden="true">location_on</span></div>',
-        iconSize: [32, 32],
-        iconAnchor: [16, 32],
-        popupAnchor: [0, -30],
-      });
-      L.marker([lat, lng], { icon: pinIcon })
-        .addTo(map)
-        .bindPopup(
-          `<div style="min-width:190px;line-height:1.45;"><strong style="display:block;font-size:14px;margin-bottom:4px;">${siteConfig.associationName}</strong><span style="font-size:12px;opacity:0.85;">${siteConfig.address}</span></div>`
-        );
-      const timer = setTimeout(() => map.invalidateSize(), 200);
-      return () => {
-        clearTimeout(timer);
-        map.remove();
-      };
-    } catch {
-      queueMicrotask(() => setMapStatus('error'));
-      return undefined;
-    }
-  }, [siteConfig]);
-
+  const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
+  const [showPreview, setShowPreview] = useState(false);
   const update = (field) => (e) => {
     setValues((prev) => ({ ...prev, [field]: e.target.value }));
     setSubmitted(false);
+    setShowPreview(false);
+    setSubmitError(null);
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = validate(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setSubmitted(false);
+      setShowPreview(false);
       return;
     }
-    setSubmitted(true);
-    setValues({ fullName: '', email: '', phone: '', topic: 'General', subject: '', message: '' });
+    setSubmitError(null);
+    setShowPreview(false);
+    setSubmitted(false);
+    if (!isPublicApiEnabled()) {
+      setShowPreview(true);
+      return;
+    }
+    setIsSending(true);
+    try {
+      await submitEnquiry({
+        fullName: values.fullName.trim(),
+        email: values.email.trim(),
+        phone: values.phone.trim(),
+        topic: values.topic,
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+      });
+      setSubmitted(true);
+      setValues({
+        fullName: '',
+        email: '',
+        phone: '',
+        topic: initialTopic,
+        subject: '',
+        message: '',
+      });
+    } catch (err) {
+      setSubmitError(err.message || 'Submission failed. Please try again.');
+    } finally {
+      setIsSending(false);
+    }
   };
-
   const fieldError = (name) =>
     errors[name] ? (
       <span role="alert" className="text-body-sm text-error">
         {errors[name]}
       </span>
     ) : null;
-
-  const { lat, lng } = siteConfig.coordinates;
-
   return (
     <PageShell>
       <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-10">
@@ -146,7 +114,6 @@ export default function ContactPage() {
             participation, or general information.
           </p>
         </section>
-
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 flex flex-col gap-8">
             <div className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col gap-4">
@@ -202,7 +169,6 @@ export default function ContactPage() {
               className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col gap-4"
             >
               <h2 className="font-title text-headline-sm">Send an Enquiry</h2>
-
               <label className="flex flex-col gap-1.5">
                 <span className="text-label-md">Full Name</span>
                 <TextField
@@ -211,6 +177,7 @@ export default function ContactPage() {
                   value={values.fullName}
                   onChange={update('fullName')}
                   placeholder="Enter your full name"
+                  maxLength={100}
                   aria-invalid={Boolean(errors.fullName)}
                   aria-describedby={errors.fullName ? 'err-fullName' : undefined}
                 />
@@ -227,6 +194,7 @@ export default function ContactPage() {
                     value={values.email}
                     onChange={update('email')}
                     placeholder="you@example.com"
+                    maxLength={254}
                     aria-invalid={Boolean(errors.email)}
                   />
                   {fieldError('email')}
@@ -240,12 +208,12 @@ export default function ContactPage() {
                     value={values.phone}
                     onChange={update('phone')}
                     placeholder="+91 98XXX XXXXX"
+                    maxLength={20}
                     aria-invalid={Boolean(errors.phone)}
                   />
                   {fieldError('phone')}
                 </label>
               </div>
-
               <label className="flex flex-col gap-1.5">
                 <span className="text-label-md">Topic</span>
                 <select
@@ -271,6 +239,7 @@ export default function ContactPage() {
                   value={values.subject}
                   onChange={update('subject')}
                   placeholder="Training enquiry, event details, etc."
+                  maxLength={150}
                   aria-invalid={Boolean(errors.subject)}
                 />
                 {fieldError('subject')}
@@ -284,6 +253,7 @@ export default function ContactPage() {
                   value={values.message}
                   onChange={update('message')}
                   placeholder="Write your message here..."
+                  maxLength={2000}
                   aria-invalid={Boolean(errors.message)}
                   className="min-h-[100px]"
                 />
@@ -293,61 +263,37 @@ export default function ContactPage() {
               <button
                 type="submit"
                 id="submit-btn"
+                disabled={isSending}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-primary text-on-primary font-body text-label-lg font-medium hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary w-fit"
               >
-                Submit
+                {isSending ? 'Sending…' : 'Submit'}
               </button>
+              {showPreview && (
+                <p
+                  role="status"
+                  className="text-body-sm text-light-crimson-text dark:text-dark-crimson-text"
+                >
+                  Preview only: this form doesn't send messages yet. Please contact the association
+                  directly.
+                </p>
+              )}
+              {submitError && (
+                <p role="alert" className="text-body-sm text-error">
+                  {submitError}
+                </p>
+              )}
+              {submitted && (
+                <p
+                  role="status"
+                  className="text-body-sm text-light-crimson-text dark:text-dark-crimson-text"
+                >
+                  Thank you! Your enquiry has been recorded.
+                </p>
+              )}
             </form>
           </div>
 
-          <div className="lg:col-span-6 rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col gap-5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="px-3 py-1 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-sm uppercase">
-                LOCATION
-              </span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Plus Code: {siteConfig.plusCode}
-              </span>
-            </div>
-            <h2 className="font-title text-headline-sm">{siteConfig.associationName}</h2>
-            <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              {siteConfig.address}
-            </p>
-
-            <div className="relative w-full h-80 rounded-DEFAULT overflow-hidden border border-light-outline-variant dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
-              <div
-                id="bdwa-map"
-                className="w-full h-full z-0"
-                role="region"
-                aria-label="Interactive map showing Balangir District Wushu Association at PF38+9GP, Saraswati Nagar, Balangir"
-                data-testid="bdwa-map"
-              />
-              {mapStatus !== 'ready' && (
-                <div
-                  id="bdwa-map-status"
-                  className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-light-surface/90 dark:bg-dark-surface/90 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                >
-                  <span>
-                    {mapStatus === 'error'
-                      ? `Interactive map unavailable. Open in Google Maps (${lat}, ${lng}).`
-                      : 'Loading interactive map…'}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            <a
-              href={siteConfig.mapLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-primary text-on-primary font-body text-label-lg font-medium hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary w-fit"
-            >
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                directions
-              </span>
-              <span>Get Directions</span>
-            </a>
-          </div>
+          <ContactLocationCard siteConfig={siteConfig} />
         </section>
       </main>
     </PageShell>
