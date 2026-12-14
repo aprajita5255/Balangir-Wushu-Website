@@ -188,7 +188,7 @@ export default function AchievementsPage() {
                 className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container overflow-hidden flex flex-col h-full"
               >
                 <img
-                  src={ach.photo || '/assets/images/wushu/taolu-showcase.jpg'}
+                  src={ach.photo || '/assets/images/wushu/taolu-showcase.webp'}
                   alt={ach.competitionName}
                   loading="lazy"
                   className="w-full h-48 object-cover"
@@ -269,7 +269,7 @@ export default function AchievementsPage() {
                 </span>
               </button>
               <img
-                src={selectedAch.photo || '/assets/images/wushu/taolu-showcase.jpg'}
+                src={selectedAch.photo || '/assets/images/wushu/taolu-showcase.webp'}
                 alt={selectedAch.competitionName}
                 className="w-full h-64 sm:h-72 object-cover"
               />

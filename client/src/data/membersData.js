@@ -5,7 +5,7 @@ export const MEMBERS_LIST = [
     position: 'President',
     group: 'Top Leadership',
     shortRoleLine: 'President, B.D.W.A. [Sample]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
     displayOrder: 1,
   },
   {
@@ -14,7 +14,7 @@ export const MEMBERS_LIST = [
     position: 'Vice President',
     group: 'Senior Office Bearers',
     shortRoleLine: 'Vice President [Sample]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
     displayOrder: 2,
   },
   {
@@ -32,7 +32,7 @@ export const MEMBERS_LIST = [
     position: 'Treasurer',
     group: 'Senior Office Bearers',
     shortRoleLine: 'Treasurer, B.D.W.A. [Sample]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
     displayOrder: 4,
   },
   {
@@ -41,7 +41,7 @@ export const MEMBERS_LIST = [
     position: 'Joint Secretary',
     group: 'Other Office Bearers',
     shortRoleLine: 'Joint Secretary [Sample]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
     displayOrder: 5,
   },
   {
@@ -59,7 +59,7 @@ export const MEMBERS_LIST = [
     position: 'Executive Member',
     group: 'Executive Committee',
     shortRoleLine: 'Executive Committee [Sample]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
     displayOrder: 7,
   },
   {
@@ -68,7 +68,7 @@ export const MEMBERS_LIST = [
     position: 'Executive Member',
     group: 'Executive Committee',
     shortRoleLine: 'Executive Committee [Sample]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
     displayOrder: 8,
   },
   {
@@ -77,7 +77,7 @@ export const MEMBERS_LIST = [
     position: 'Executive Member',
     group: 'Executive Committee',
     shortRoleLine: 'Executive Committee [Sample]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
     displayOrder: 9,
   },
 ];
@@ -103,7 +103,7 @@ export const MEMBER_DETAILS_MAP = {
     role: '[Sample Placeholder] Presides over association governance, policy decisions, and official district representation.',
     experience: '[Official biography and experience to be added once verified.]',
     contributions: '[Wushu background and contributions to be added once verified.]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
   },
   'vice-president': {
     badge: 'VICE PRESIDENT',
@@ -113,7 +113,7 @@ export const MEMBER_DETAILS_MAP = {
     role: '[Sample Placeholder] Supports executive oversight and coordinates sub-committee activities.',
     experience: '[Official biography and experience to be added once verified.]',
     contributions: '[Wushu background and contributions to be added once verified.]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
   },
   treasurer: {
     badge: 'TREASURER',
@@ -123,7 +123,7 @@ export const MEMBER_DETAILS_MAP = {
     role: '[Sample Placeholder] Oversees transparent budgeting for tournaments, training camps, and athlete travel.',
     experience: '[Official biography and experience to be added once verified.]',
     contributions: '[Wushu background and contributions to be added once verified.]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
   },
   'joint-secretary': {
     badge: 'JOINT SECRETARY',
@@ -133,7 +133,7 @@ export const MEMBER_DETAILS_MAP = {
     role: '[Sample Placeholder] Coordinates member notices, competition schedules, and venue logistics.',
     experience: '[Official biography and experience to be added once verified.]',
     contributions: '[Wushu background and contributions to be added once verified.]',
-    photo: '/assets/images/logo/bdwa-logo.png',
+    photo: '/assets/images/logo/bdwa-logo-256.webp',
   },
   'head-coach': {
     badge: 'COACHING & TECHNICAL',

@@ -52,7 +52,7 @@ export const NEWS_ARTICLES = [
     ],
     highlightedQuote:
       'Consistent stance fundamentals and disciplined preparation across every Balangir dojo remain the foundation of our district squad.',
-    mainPhoto: '/assets/images/wushu/taolu-showcase.jpg',
+    mainPhoto: '/assets/images/wushu/taolu-showcase.webp',
     mainPhotoCaption:
       'Balangir district Taolu athletes performing synchronized routines during pre-state technical evaluations.',
     supportingMedia: [
@@ -168,7 +168,7 @@ export const NEWS_ARTICLES = [
     fullArticle: [
       '[Sample Placeholder] Senior athletes and dojo instructors participated in a focused technical session reviewing Jian (straight sword) and Dao (broadsword) mechanics, footwork transitions, and scoring fundamentals.',
     ],
-    mainPhoto: '/assets/images/wushu/taolu-showcase.jpg',
+    mainPhoto: '/assets/images/wushu/taolu-showcase.webp',
     mainPhotoCaption: 'Traditional weaponry routine technical review.',
     supportingMedia: [],
     publicationDate: 'Oct 18, 2026',

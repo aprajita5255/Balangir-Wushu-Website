@@ -15,7 +15,7 @@ export const ACHIEVEMENTS_LIST = [
       '[Sample Placeholder] First-place routine performance representing Balangir District in Junior Changquan and Straight Sword.',
     fullAchievementStory:
       '[Sample Placeholder] Representing Balangir District after qualifying at district selection trials, the athlete delivered a clean Changquan and Jian routine across all mandatory difficulty elements.',
-    photo: '/assets/images/wushu/taolu-showcase.jpg',
+    photo: '/assets/images/wushu/taolu-showcase.webp',
     featured: true,
   },
   {

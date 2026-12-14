@@ -16,7 +16,7 @@ export const TESTIMONIALS_LIST = [
     story:
       'This space is reserved for approved, attributed testimonials from Balangir Wushu athletes.',
     status: 'Sample Placeholder — Pending verified athlete attribution.',
-    photo: '/assets/images/wushu/taolu-showcase.jpg',
+    photo: '/assets/images/wushu/taolu-showcase.webp',
   },
   {
     id: 'ath-2',

@@ -5,7 +5,7 @@ export const FEATURED_CAROUSEL_PHOTOS = [
     caption: 'Balangir District Wushu Championship Arena',
   },
   {
-    src: '/assets/images/wushu/taolu-showcase.jpg',
+    src: '/assets/images/wushu/taolu-showcase.webp',
     alt: 'Taolu Aerial Jump Kick',
     caption: 'Taolu Aerial Jump Kick — District Finals',
   },
@@ -60,7 +60,7 @@ export const GALLERY_ALBUMS = [
         caption: 'Medal presentation and official recognition',
       },
       {
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         alt: 'Taolu Championship Routine',
         caption: 'Taolu Championship Finalists',
       },
@@ -83,12 +83,12 @@ export const GALLERY_ALBUMS = [
     photoCountLabel: '4 PHOTOS',
     shortDescription:
       'Barehand routines, aerial kicks, and traditional weapon forms by Balangir athletes.',
-    coverPhoto: '/assets/images/wushu/taolu-showcase.jpg',
+    coverPhoto: '/assets/images/wushu/taolu-showcase.webp',
     albumDate: '2026-10-20',
     featuredAlbum: true,
     mediaItems: [
       {
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         alt: 'Aerial Changquan Jump Kick',
         caption: 'Aerial Changquan Jump Kick — Taolu Finals',
       },
@@ -250,7 +250,7 @@ export const VIDEO_GALLERY = [
     duration: '01:48',
     description:
       'Barehand forms, jump kicks, and Jian & Dao weapon routines performed by district athletes.',
-    poster: '/assets/images/wushu/taolu-showcase.jpg',
+    poster: '/assets/images/wushu/taolu-showcase.webp',
     videoUrl: '',
   },
   {

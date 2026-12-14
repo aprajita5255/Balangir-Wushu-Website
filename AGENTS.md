@@ -109,6 +109,14 @@ The **Website Data Fields** document is the authority for all content schemas:
 
 - Every applicable `.js`, `.jsx`, and `.css` source file under `client/src` and `server/src` must remain at or below 400 lines. The rule applies to existing and newly created files. Large files must be decomposed into smaller components or appropriate utilities. No exceptions.
 - Keep components single-purpose, semantic, accessible (`aria-*`, keyboard navigation, descriptive `alt` text), and responsive across mobile, tablet, laptop, and desktop.
+- **Image & Asset Rules:**
+  - Standard images must use WebP.
+  - Images must be sized according to their display dimensions.
+  - Standard images must remain below 200 KB.
+  - Logos must remain below 30 KB.
+  - Favicons should be small, approximately 32–64 px.
+  - Preserve image proportions and transparency where applicable.
+  - Never replace genuine association assets with invented or AI-generated assets without approval.
 - Run `npm run check` (lint + format check + tests + production build) before marking any task or milestone complete.
 
 ## 8. Current Milestone Status

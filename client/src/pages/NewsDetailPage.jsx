@@ -122,7 +122,7 @@ export default function NewsDetailPage() {
             </h1>
             <div className="flex items-center gap-3 pt-1">
               <img
-                src="/assets/images/logo/bdwa-logo.png"
+                src="/assets/images/logo/bdwa-logo-256.webp"
                 alt="BDWA"
                 className="w-8 h-8 rounded-full object-cover border border-light-outline dark:border-dark-outline"
               />

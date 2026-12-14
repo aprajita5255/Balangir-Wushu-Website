@@ -97,7 +97,7 @@ export default function MemberDetailPage() {
           <div className="md:col-span-4">
             <div className="aspect-square w-full max-w-xs mx-auto rounded-md overflow-hidden border border-crimson-outline bg-light-surface-container-high dark:bg-dark-surface-container-high">
               <img
-                src={member.photo || '/assets/images/logo/bdwa-logo.png'}
+                src={member.photo || '/assets/images/logo/bdwa-logo-256.webp'}
                 alt={member.name}
                 className="w-full h-full object-cover"
               />

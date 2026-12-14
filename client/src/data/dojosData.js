@@ -74,7 +74,7 @@ export const DOJOS_LIST = [
     trainingSummary: 'Taolu Fundamentals (Evening)',
     shortDescription:
       'Evening grassroots training hub serving Patnagarh youth with foundational stances and Taolu routines.',
-    photo: '/assets/images/wushu/taolu-showcase.jpg',
+    photo: '/assets/images/wushu/taolu-showcase.webp',
   },
   {
     slug: 'titilagarh-youth-wushu-club',
@@ -113,7 +113,7 @@ export const DEFAULT_DOJO_EXTRAS = {
       },
       {
         type: 'Photograph',
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         caption: 'Taolu routines practice',
       },
     ],

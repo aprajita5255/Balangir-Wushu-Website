@@ -55,7 +55,7 @@ export const EVENTS_LIST = [
         schedule: 'Mat A · 09:00 AM – 01:00 PM',
         description:
           'Barehand (Changquan, Nanquan) and weapon routines (Jian, Dao, Gunshu) judged on technique, power, and choreography.',
-        photo: '/assets/images/wushu/taolu-showcase.jpg',
+        photo: '/assets/images/wushu/taolu-showcase.webp',
       },
       {
         id: 'sub-sanda',
@@ -83,7 +83,7 @@ export const EVENTS_LIST = [
         caption: 'District Championship Arena & Mat Setup',
       },
       {
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         alt: 'Taolu Form Competition',
         caption: 'Taolu Form & Weapon Routine Competition',
       },
@@ -117,7 +117,7 @@ export const EVENTS_LIST = [
     aboutEvent: [
       '[Sample Placeholder] Dedicated district Taolu showcase and technical seminar covering Changquan, Nanquan, Jian, Dao, and Gunshu routines.',
     ],
-    poster: '/assets/images/wushu/taolu-showcase.jpg',
+    poster: '/assets/images/wushu/taolu-showcase.webp',
     featuredEvent: true,
     highlights: [
       {
@@ -133,12 +133,12 @@ export const EVENTS_LIST = [
         dateLabel: '[Sample Date: Jan 10, 2027]',
         schedule: 'Main Hall · 10:00 AM – 03:00 PM',
         description: 'Focused technical evaluation for junior and senior Taolu athletes.',
-        photo: '/assets/images/wushu/taolu-showcase.jpg',
+        photo: '/assets/images/wushu/taolu-showcase.webp',
       },
     ],
     gallery: [
       {
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         alt: 'Taolu routine performance',
         caption: 'Taolu Technical Showcase',
       },
