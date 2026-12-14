@@ -107,7 +107,7 @@ The **Website Data Fields** document is the authority for all content schemas:
 
 ## 7. Code & File Conventions
 
-- Keep source files below **400 lines** wherever practical; split reusable UI sections and datasets into modular files.
+- Every applicable `.js`, `.jsx`, and `.css` source file under `client/src` and `server/src` must remain at or below 400 lines. The rule applies to existing and newly created files. Large files must be decomposed into smaller components or appropriate utilities. No exceptions.
 - Keep components single-purpose, semantic, accessible (`aria-*`, keyboard navigation, descriptive `alt` text), and responsive across mobile, tablet, laptop, and desktop.
 - Run `npm run check` (lint + format check + tests + production build) before marking any task or milestone complete.
 
