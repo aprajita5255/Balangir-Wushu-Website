@@ -10,9 +10,9 @@
 ## 2. Frontend Architecture (`client/src/`)
 
 - **Layouts (`components/layout/`):** `PageShell`, `Navbar`, `Footer`, `BackChevron`
-- **Shared Components (`components/common/`):** `LightboxModal`, `VideoModal`, `LoadingState` (`SkeletonGrid`, `ErrorBanner`), `EmptyState`
+- **Shared Components (`components/common/`):** `LightboxModal`, `VideoModal`, `LoadingState` (`SkeletonGrid`, `ErrorBanner`)
 - **Feature Modules:**
-  - `components/home/` — Modular Home preview sections reusing canonical data (`LiveUpdatesTicker`, `QuickNavCards`, `AboutWushuPreview`, `FeaturedEventsPreview`, `LatestNewsPreview`, `FeaturedDojosPreview`, `FeaturedAchievementsPreview`, `GalleryPreview`, `TestimonialsPreview`, `RecognitionsSponsorsPreview`, `BrochurePreview`, `FaqsPreview`)
+  - `components/home/` — Modular Home preview sections reusing canonical data (`HeroSection`, `QuickNavSection`, `AboutPreviewSection`, `FeaturedEventsSection`, `LatestNewsSection`, `AchievementsSection`, `FeaturedDojosSection`, `PartnersSection`, `GalleryPreview`, `TestimonialsPreview`, `BrochurePreview`, `FaqsPreview`, `LiveUpdatesTicker`)
   - `components/events/EventCalendar.jsx` — Interactive Month / Week / List event calendar sourced directly from Event Records with hover & keyboard-focus event preview frame
 - **Pages (`pages/`):**
   - `/` (`HomePage`)

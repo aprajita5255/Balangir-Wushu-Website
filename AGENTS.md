@@ -48,7 +48,6 @@ Balangir-Wushu-Website/
 ├── README.md
 ├── DESIGN.md
 ├── ASSET_INVENTORY.md
-├── .env.example
 ├── .prettierrc
 ├── .prettierignore
 ├── .github/workflows/ci.yml
@@ -65,7 +64,6 @@ Balangir-Wushu-Website/
 │       ├── data/
 │       ├── hooks/
 │       ├── pages/
-│       ├── styles/
 │       ├── utils/
 │       └── test/
 └── server/
@@ -122,7 +120,7 @@ The **Website Data Fields** document is the authority for all content schemas:
 ## 8. Current Milestone Status
 
 - **Milestone 0 (Project Foundation, Documentation & Architecture):** Completed — verified with `npm run check` from `client/` (oxlint, ESLint, Prettier, Vitest, Vite build)
-- **Milestone 1 (Complete Public Visitor Website):** Completed — all Visitor routes implemented and tested (35 Vitest/RTL tests); `Admin Login` remains a disabled visual placeholder only
+- **Milestone 1 (Complete Public Visitor Website):** Under Review — all Visitor routes implemented; awaiting final review after Fixes 1–8. `Admin Login` remains a disabled visual placeholder only
 - **Milestones 2–6:** **NOT STARTED — DO NOT BEGIN WITHOUT EXPLICIT USER APPROVAL.**
 
 ## 9. Teach your agent — Git Workflow
@@ -139,3 +137,30 @@ The **Website Data Fields** document is the authority for all content schemas:
 10. Check the GitHub Actions tab and ensure CI is green.
 11. Never merge while required checks are failing.
 12. Merge only after the review and required checks are complete.
+
+## 10. Git Safety Rules
+
+- Do not make changes directly to the `main` branch.
+- Follow the repository's branch and pull-request workflow.
+- Do not use destructive Git commands (`git reset`, `git clean`, `git checkout -f`, etc.) without explicit approval.
+- Never discard unrelated user changes.
+- Stage only files relevant to the current task.
+- Never use `git add .` when unrelated changes may exist.
+- Do not amend or overwrite previous commits without approval.
+- Do not push without explicit approval.
+- Review staged changes before committing.
+
+## 11. Security Rules
+
+- Never expose API keys, passwords, tokens or credentials in code, logs, or comments.
+- Never commit `.env` files or secrets.
+- Keep environment variables in the appropriate environment configuration (`.env.example` is the template only).
+- Validate untrusted input before rendering or submitting.
+- Use HTTPS for external links where required.
+- Avoid unsafe HTML injection and insecure URL handling (only allow `https:` URLs for social links and external references).
+- Follow the existing authentication and authorization architecture.
+- Do not expose private admin functionality to public users (`Admin Login` remains a disabled visual placeholder only in Milestone 1).
+
+## 12. Architecture Update Rule
+
+When you change the structure, update the architecture document in the same pull request.
