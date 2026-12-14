@@ -34,6 +34,9 @@ jobs:
       - name: Run ESLint
         run: npm run lint:eslint
 
+      - name: Check file size limit
+        run: npm run check:file-size
+
       - name: Check formatting with Prettier
         run: npm run format:check
 

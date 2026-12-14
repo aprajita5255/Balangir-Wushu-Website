@@ -7,11 +7,13 @@ import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { getEnquiryTopics } from '../services/community';
 import { getSiteConfig } from '../services/site';
+import { Eyebrow } from '../components/common/Eyebrow';
+import { TextField } from '../components/common/TextField';
+import { PillButton } from '../components/common/PillButton';
+import { PrimaryButton } from '../components/common/PrimaryButton';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+]?[\d\s-]{10,15}$/;
-const INPUT_CLASS =
-  'w-full px-4 py-2.5 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none';
 
 function validate(values) {
   const errors = {};
@@ -203,15 +205,14 @@ export default function ContactPage() {
 
               <label className="flex flex-col gap-1.5">
                 <span className="text-label-md">Full Name</span>
-                <input
-                  type="text"
+                <TextField
+                  id="fullName"
                   name="fullName"
                   value={values.fullName}
                   onChange={update('fullName')}
                   placeholder="Enter your full name"
                   aria-invalid={Boolean(errors.fullName)}
                   aria-describedby={errors.fullName ? 'err-fullName' : undefined}
-                  className={INPUT_CLASS}
                 />
                 <span id="err-fullName">{fieldError('fullName')}</span>
               </label>
@@ -219,27 +220,27 @@ export default function ContactPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="flex flex-col gap-1.5">
                   <span className="text-label-md">Email Address</span>
-                  <input
+                  <TextField
+                    id="email"
                     type="email"
                     name="email"
                     value={values.email}
                     onChange={update('email')}
                     placeholder="you@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className={INPUT_CLASS}
                   />
                   {fieldError('email')}
                 </label>
                 <label className="flex flex-col gap-1.5">
                   <span className="text-label-md">Phone Number</span>
-                  <input
+                  <TextField
+                    id="phone"
                     type="tel"
                     name="phone"
                     value={values.phone}
                     onChange={update('phone')}
                     placeholder="+91 98XXX XXXXX"
                     aria-invalid={Boolean(errors.phone)}
-                    className={INPUT_CLASS}
                   />
                   {fieldError('phone')}
                 </label>
@@ -252,7 +253,7 @@ export default function ContactPage() {
                   value={values.topic}
                   onChange={update('topic')}
                   aria-label="Enquiry topic"
-                  className={INPUT_CLASS}
+                  className="w-full px-4 py-2.5 rounded-sm border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
                 >
                   {enquiryTopics.map((topic) => (
                     <option key={topic} value={topic}>
@@ -264,28 +265,27 @@ export default function ContactPage() {
 
               <label className="flex flex-col gap-1.5">
                 <span className="text-label-md">Subject</span>
-                <input
-                  type="text"
+                <TextField
+                  id="subject"
                   name="subject"
                   value={values.subject}
                   onChange={update('subject')}
                   placeholder="Training enquiry, event details, etc."
                   aria-invalid={Boolean(errors.subject)}
-                  className={INPUT_CLASS}
                 />
                 {fieldError('subject')}
               </label>
 
               <label className="flex flex-col gap-1.5">
                 <span className="text-label-md">Message</span>
-                <textarea
-                  rows="4"
+                <TextField
+                  id="message"
                   name="message"
                   value={values.message}
                   onChange={update('message')}
                   placeholder="Write your message here..."
                   aria-invalid={Boolean(errors.message)}
-                  className={INPUT_CLASS}
+                  className="min-h-[100px]"
                 />
                 {fieldError('message')}
               </label>
@@ -297,15 +297,6 @@ export default function ContactPage() {
               >
                 Submit
               </button>
-              {submitted && (
-                <p
-                  id="form-feedback"
-                  role="status"
-                  className="text-body-sm text-light-crimson-text dark:text-dark-crimson-text"
-                >
-                  Thank you! Your enquiry has been recorded.
-                </p>
-              )}
             </form>
           </div>
 

@@ -8,11 +8,12 @@
     "build": "vite build",
     "lint": "oxlint",
     "lint:eslint": "eslint .",
+    "check:file-size": "node scripts/check-file-size.js",
     "format": "prettier --write ..",
     "format:check": "prettier --check ..",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run lint && npm run lint:eslint && npm run format:check && npm run test && npm run build",
+    "check": "npm run lint && npm run lint:eslint && npm run check:file-size && npm run format:check && npm run test && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {
