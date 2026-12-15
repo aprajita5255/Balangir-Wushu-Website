@@ -160,6 +160,7 @@ The **Website Data Fields** document is the authority for all content schemas:
 - Avoid unsafe HTML injection and insecure URL handling (only allow `https:` URLs for social links and external references).
 - Follow the existing authentication and authorization architecture.
 - Do not expose private admin functionality to public users (`Admin Login` remains a disabled visual placeholder only in Milestone 1).
+- Never copy values from `.env` files into any file, report, commit or message. Write the variable name only, for example `MONGODB_URI`.
 
 ## 12. Architecture Update Rule
 
