@@ -105,7 +105,7 @@ The **Website Data Fields** document is the authority for all content schemas:
 
 ## 7. Code & File Conventions
 
-- Every applicable `.js`, `.jsx`, and `.css` source file under `client/src` and `server/src` must remain at or below 400 lines. The rule applies to existing and newly created files. Large files must be decomposed into smaller components or appropriate utilities. No exceptions.
+- Every applicable `.js`, `.jsx`, and `.css` source file under `client/src` and `server/src` must remain at or below 400 lines. **No file over 400 lines. No exceptions.** The rule applies to existing and newly created files. Large files must be decomposed into smaller components or appropriate utilities.
 - Keep components single-purpose, semantic, accessible (`aria-*`, keyboard navigation, descriptive `alt` text), and responsive across mobile, tablet, laptop, and desktop.
 - **Image & Asset Rules:**
   - Standard images must use WebP.
