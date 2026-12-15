@@ -62,7 +62,7 @@ export default function MembersPage() {
   const { data, loading } = useFetch(() => publicApi.getMembers().catch(() => null), []);
 
   const members = data?.members?.length ? data.members : MEMBERS_LIST;
-  const partners = data?.partners?.length ? data.partners : PARTNERS_SPONSORS;
+  const partners = data?.partners ?? PARTNERS_SPONSORS;
 
   const level1 = members.filter((m) => m.group === 'Top Leadership');
   const level2 = members.filter((m) => m.group === 'Senior Office Bearers');
@@ -229,44 +229,46 @@ export default function MembersPage() {
         )}
 
         {/* Our Sponsors & Partners */}
-        <section
-          className="pt-10 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-6"
-          aria-labelledby="sponsors-heading"
-        >
-          <div className="flex flex-col gap-3 max-w-3xl">
-            <span className="text-label-md uppercase tracking-widest text-light-crimson-text dark:text-dark-crimson-text">
-              PARTNERSHIPS &amp; SUPPORT
-            </span>
-            <h2 id="sponsors-heading" className="font-headline text-headline-lg tracking-wide">
-              OUR SPONSORS &amp; PARTNERS
-            </h2>
-            <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Recognising the sports authorities, federations, and official partners affiliated with
-              the Wushu Association of Odisha supporting the growth and promotion of Wushu.
-            </p>
-          </div>
+        {partners.length > 0 && (
+          <section
+            className="pt-10 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-6"
+            aria-labelledby="sponsors-heading"
+          >
+            <div className="flex flex-col gap-3 max-w-3xl">
+              <span className="text-label-md uppercase tracking-widest text-light-crimson-text dark:text-dark-crimson-text">
+                PARTNERSHIPS &amp; SUPPORT
+              </span>
+              <h2 id="sponsors-heading" className="font-headline text-headline-lg tracking-wide">
+                OUR SPONSORS &amp; PARTNERS
+              </h2>
+              <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Recognising the sports authorities, federations, and official partners affiliated
+                with the Wushu Association of Odisha supporting the growth and promotion of Wushu.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap justify-center gap-4 items-stretch">
-            {partners.map((partner) => (
-              <div
-                key={partner.name}
-                className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] md:w-[calc(25%-0.75rem)] lg:w-[calc(16.666%-0.85rem)] rounded-md border border-light-outline-variant dark:border-white/10 bg-light-surface-container dark:bg-dark-surface-container p-4 flex flex-col items-center justify-between gap-3 text-center"
-              >
-                <div className="w-full h-20 rounded-sm bg-white p-2.5 flex items-center justify-center">
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    loading="lazy"
-                    className="max-h-14 w-auto object-contain"
-                  />
+            <div className="flex flex-wrap justify-center gap-4 items-stretch">
+              {partners.map((partner) => (
+                <div
+                  key={partner.name}
+                  className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] md:w-[calc(25%-0.75rem)] lg:w-[calc(16.666%-0.85rem)] rounded-md border border-light-outline-variant dark:border-white/10 bg-light-surface-container dark:bg-dark-surface-container p-4 flex flex-col items-center justify-between gap-3 text-center"
+                >
+                  <div className="w-full h-20 rounded-sm bg-white p-2.5 flex items-center justify-center">
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      loading="lazy"
+                      className="max-h-14 w-auto object-contain"
+                    />
+                  </div>
+                  <span className="text-label-sm font-medium text-light-on-surface dark:text-dark-on-surface leading-tight">
+                    {partner.name}
+                  </span>
                 </div>
-                <span className="text-label-sm font-medium text-light-on-surface dark:text-dark-on-surface leading-tight">
-                  {partner.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </PageShell>
   );
