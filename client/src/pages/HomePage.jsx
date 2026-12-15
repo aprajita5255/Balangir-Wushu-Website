@@ -22,6 +22,7 @@ import {
   getAboutData,
   getPartnersSponsors,
   getBrochure,
+  getHomeSectionVisibility,
 } from '../services/site';
 import { getEvents } from '../services/events';
 import { getNews } from '../services/news';
@@ -29,7 +30,6 @@ import { getAchievements, computeMedalStats } from '../services/achievements';
 import { getDojos } from '../services/dojos';
 import { getGallery } from '../services/gallery';
 import { getTestimonials, getFaqs } from '../services/community';
-import { HOME_SECTION_VISIBILITY } from '../data/siteData';
 
 export default function HomePage() {
   useDocumentTitle('Home');
@@ -92,7 +92,8 @@ export default function HomePage() {
   const allNotices = newsData?.notices || [];
   const brochure = getBrochure();
 
-  const shouldShow = (key) => HOME_SECTION_VISIBILITY[key] ?? true;
+  const homeSectionVisibility = getHomeSectionVisibility();
+  const shouldShow = (key) => homeSectionVisibility[key] ?? true;
 
   const stats = computeMedalStats(allAchievements);
   const featuredEvents = allEvents.filter((e) => e.featuredEvent).slice(0, 3);

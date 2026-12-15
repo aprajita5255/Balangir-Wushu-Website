@@ -9,6 +9,7 @@ import {
   SITE_CONFIG,
   RECOGNITIONS_DATA,
   BROCHURE_DATA,
+  HOME_SECTION_VISIBILITY,
 } from '../data/siteData';
 
 export async function getHome() {
@@ -57,6 +58,10 @@ export function getBrochure() {
 
 export function getSocialLinks() {
   return SITE_CONFIG.socialLinks || {};
+}
+
+export function getHomeSectionVisibility() {
+  return HOME_SECTION_VISIBILITY;
 }
 
 export function getValidSocialUrl(url) {
