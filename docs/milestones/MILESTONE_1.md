@@ -1,6 +1,6 @@
 # Milestone 1 — Complete Public Visitor Website
 
-- **Status:** Completed
+- **Status:** Under Review
 - **Objective:** Implement, integrate, and verify the complete Visitor-facing website for Balangir District Wushu Association following the approved Stitch design and Data Fields specification.
 - **Scope:** All public pages, reusable layout/UI components, shared canonical datasets, search/filtering, hover-interactive Event Calendar, 3D Gallery carousel, lightbox/video modals, theme toggle, form validation, loading/empty/error states, and responsiveness. **Excludes Admin Dashboard, authentication, and CMS.**
 - **Dependencies:** Milestone 0 completed and verified.

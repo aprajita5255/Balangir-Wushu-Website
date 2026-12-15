@@ -5,23 +5,74 @@ import BackChevron from '../components/layout/BackChevron';
 import LightboxModal from '../components/common/LightboxModal';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { NEWS_ARTICLES } from '../data/newsData';
-import { SITE_CONFIG } from '../data/siteData';
+import { ErrorBanner } from '../components/common/LoadingState';
+import { getNewsBySlug } from '../services/news';
+import { formatDate } from '../utils/formatDate';
 
 export default function NewsDetailPage() {
   const { slug } = useParams();
-  const { data } = useFetch(() => publicApi.getNewsBySlug(slug).catch(() => null), [slug]);
-
-  const fallbackArticle = NEWS_ARTICLES.find((a) => a.slug === slug) || NEWS_ARTICLES[0];
-  const article = data?.article || fallbackArticle;
-
-  useDocumentTitle(article.headline);
+  const { data, loading, error, reload } = useFetch(() => getNewsBySlug(slug), [slug]);
 
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
+  useDocumentTitle(data?.article?.headline || '');
+
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-6 pt-6 pb-10 flex flex-col gap-8">
+          <BackChevron fallbackTo="/news" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-6 pt-6 pb-10 flex flex-col gap-8">
+          <BackChevron fallbackTo="/news" />
+          <div className="flex flex-col gap-8">
+            <div className="h-4 w-1/3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-6 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-4 w-3/4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-72 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-4 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
+
+  const article = data?.article;
+
+  if (!article) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-6 pt-6 pb-10 flex flex-col gap-8">
+          <BackChevron fallbackTo="/news" />
+          <section className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-10 text-center flex flex-col items-center gap-4">
+            <span
+              className="material-symbols-outlined text-4xl text-light-crimson-text dark:text-dark-crimson-text"
+              aria-hidden="true"
+            >
+              article
+            </span>
+            <h2 className="font-title text-title-lg">Article not found.</h2>
+            <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              The news article could not be found.
+            </p>
+          </section>
+        </main>
+      </PageShell>
+    );
+  }
+
   const relatedArticles = (article.relatedSlugs || [])
-    .map((s) => NEWS_ARTICLES.find((a) => a.slug === s))
+    .map((_s) => {
+      return null;
+    })
     .filter(Boolean);
 
   const lightboxItems = [
@@ -64,7 +115,7 @@ export default function NewsDetailPage() {
                 {article.categoryLabel}
               </span>
               <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Published {article.publicationDate}
+                Published {formatDate(article.date)}
               </span>
             </div>
             <h1 className="font-headline text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance">
@@ -72,13 +123,13 @@ export default function NewsDetailPage() {
             </h1>
             <div className="flex items-center gap-3 pt-1">
               <img
-                src={SITE_CONFIG.logo}
+                src="/assets/images/logo/bdwa-logo-256.webp"
                 alt="BDWA"
                 className="w-8 h-8 rounded-full object-cover border border-light-outline dark:border-dark-outline"
               />
               <div className="flex flex-col">
                 <span className="text-label-md text-light-on-surface dark:text-dark-on-surface">
-                  {SITE_CONFIG.associationName}
+                  Balangir District Wushu Association
                 </span>
                 <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   {article.authorSource} · Balangir, Odisha
@@ -110,16 +161,16 @@ export default function NewsDetailPage() {
             {(Array.isArray(article.fullArticle)
               ? article.fullArticle
               : [article.fullArticle || article.shortSummary]
-            ).map((para, idx) => (
+            ).map((para) => (
               <p
-                key={idx}
+                key={para.id}
                 className={
-                  idx === 0
+                  para.id === 'para-1'
                     ? 'text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty'
                     : 'text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty'
                 }
               >
-                {para}
+                {para.text}
               </p>
             ))}
           </div>
@@ -171,7 +222,7 @@ export default function NewsDetailPage() {
                     className="bdwa-interactive-card rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 flex flex-col gap-2"
                   >
                     <span className="text-label-sm uppercase text-light-crimson-text dark:text-dark-crimson-text">
-                      {rel.categoryLabel} · {rel.publicationDate}
+                      {rel.categoryLabel} · {formatDate(rel.date)}
                     </span>
                     <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
                       {rel.headline}
@@ -194,16 +245,16 @@ export default function NewsDetailPage() {
             </Link>
           </div>
         </article>
-      </main>
 
-      <LightboxModal
-        isOpen={lightboxIdx !== null}
-        items={lightboxItems}
-        currentIndex={lightboxIdx ?? 0}
-        onClose={() => setLightboxIdx(null)}
-        onChangeIndex={setLightboxIdx}
-        ariaLabel="Article photograph viewer"
-      />
+        <LightboxModal
+          isOpen={lightboxIdx !== null}
+          items={lightboxItems}
+          currentIndex={lightboxIdx ?? 0}
+          onClose={() => setLightboxIdx(null)}
+          onChangeIndex={setLightboxIdx}
+          ariaLabel="Article photograph viewer"
+        />
+      </main>
     </PageShell>
   );
 }

@@ -5,7 +5,7 @@ export const FEATURED_CAROUSEL_PHOTOS = [
     caption: 'Balangir District Wushu Championship Arena',
   },
   {
-    src: '/assets/images/wushu/taolu-showcase.jpg',
+    src: '/assets/images/wushu/taolu-showcase.webp',
     alt: 'Taolu Aerial Jump Kick',
     caption: 'Taolu Aerial Jump Kick — District Finals',
   },
@@ -38,7 +38,10 @@ export const FEATURED_CAROUSEL_PHOTOS = [
 
 export const GALLERY_ALBUMS = [
   {
+    id: 'championships',
     slug: 'championships',
+    visible: true,
+    displayOrder: 1,
     albumName: 'Championships',
     category: 'CHAMPIONSHIPS',
     photoCountLabel: '5 PHOTOS',
@@ -60,7 +63,7 @@ export const GALLERY_ALBUMS = [
         caption: 'Medal presentation and official recognition',
       },
       {
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         alt: 'Taolu Championship Routine',
         caption: 'Taolu Championship Finalists',
       },
@@ -77,18 +80,21 @@ export const GALLERY_ALBUMS = [
     ],
   },
   {
+    id: 'taolu',
     slug: 'taolu',
+    visible: true,
+    displayOrder: 2,
     albumName: 'Taolu',
     category: 'TAOLU',
     photoCountLabel: '4 PHOTOS',
     shortDescription:
       'Barehand routines, aerial kicks, and traditional weapon forms by Balangir athletes.',
-    coverPhoto: '/assets/images/wushu/taolu-showcase.jpg',
+    coverPhoto: '/assets/images/wushu/taolu-showcase.webp',
     albumDate: '2026-10-20',
     featuredAlbum: true,
     mediaItems: [
       {
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         alt: 'Aerial Changquan Jump Kick',
         caption: 'Aerial Changquan Jump Kick — Taolu Finals',
       },
@@ -111,7 +117,10 @@ export const GALLERY_ALBUMS = [
     ],
   },
   {
+    id: 'sanda',
     slug: 'sanda',
+    visible: true,
+    displayOrder: 3,
     albumName: 'Sanda',
     category: 'SANDA',
     photoCountLabel: '3 PHOTOS',
@@ -140,7 +149,10 @@ export const GALLERY_ALBUMS = [
     ],
   },
   {
+    id: 'training-sessions',
     slug: 'training-sessions',
+    visible: true,
+    displayOrder: 4,
     albumName: 'Training Sessions',
     category: 'TRAINING',
     photoCountLabel: '4 PHOTOS',
@@ -173,7 +185,10 @@ export const GALLERY_ALBUMS = [
     ],
   },
   {
+    id: 'association-events',
     slug: 'association-events',
+    visible: true,
+    displayOrder: 5,
     albumName: 'Association Events',
     category: 'EVENTS',
     photoCountLabel: '3 PHOTOS',
@@ -202,7 +217,10 @@ export const GALLERY_ALBUMS = [
     ],
   },
   {
+    id: 'awards-recognition',
     slug: 'awards-recognition',
+    visible: true,
+    displayOrder: 6,
     albumName: 'Awards & Recognition',
     category: 'ACHIEVEMENTS',
     photoCountLabel: '3 PHOTOS',
@@ -250,7 +268,7 @@ export const VIDEO_GALLERY = [
     duration: '01:48',
     description:
       'Barehand forms, jump kicks, and Jian & Dao weapon routines performed by district athletes.',
-    poster: '/assets/images/wushu/taolu-showcase.jpg',
+    poster: '/assets/images/wushu/taolu-showcase.webp',
     videoUrl: '',
   },
   {

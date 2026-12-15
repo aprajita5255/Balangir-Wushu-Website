@@ -33,7 +33,10 @@ export const DISTRICT_CENTRES = [
 
 export const DOJOS_LIST = [
   {
+    id: 'bdwa-central-training-hall',
     slug: 'bdwa-central-training-hall',
+    visible: true,
+    displayOrder: 1,
     name: 'BDWA Central Training Hall',
     centreType: 'HEADQUARTERS DOJO',
     areaAddress: 'Saraswati Nagar, Balangir',
@@ -44,7 +47,10 @@ export const DOJOS_LIST = [
     photo: '/assets/images/association/bdwa-association-banner.webp',
   },
   {
+    id: 'balangir-town-wushu-centre',
     slug: 'balangir-town-wushu-centre',
+    visible: true,
+    displayOrder: 2,
     name: 'Balangir Town Wushu Centre [Sample]',
     centreType: 'AFFILIATED DOJO',
     areaAddress: 'Tikrapara, Balangir',
@@ -55,7 +61,10 @@ export const DOJOS_LIST = [
     photo: '/assets/images/dojos/bdwa-outdoor-training.webp',
   },
   {
+    id: 'district-sanda-combat-unit',
     slug: 'district-sanda-combat-unit',
+    visible: true,
+    displayOrder: 3,
     name: 'District Sanda Combat Unit [Sample]',
     centreType: 'SANDA UNIT',
     areaAddress: 'Rugudipada, Balangir',
@@ -66,7 +75,10 @@ export const DOJOS_LIST = [
     photo: '/assets/images/wushu/sanda-bout.jpg',
   },
   {
+    id: 'patnagarh-wushu-academy',
     slug: 'patnagarh-wushu-academy',
+    visible: true,
+    displayOrder: 4,
     name: 'Patnagarh Wushu Academy [Sample]',
     centreType: 'DISTRICT CENTRE',
     areaAddress: 'Patnagarh, Balangir District',
@@ -74,10 +86,13 @@ export const DOJOS_LIST = [
     trainingSummary: 'Taolu Fundamentals (Evening)',
     shortDescription:
       'Evening grassroots training hub serving Patnagarh youth with foundational stances and Taolu routines.',
-    photo: '/assets/images/wushu/taolu-showcase.jpg',
+    photo: '/assets/images/wushu/taolu-showcase.webp',
   },
   {
+    id: 'titilagarh-youth-wushu-club',
     slug: 'titilagarh-youth-wushu-club',
+    visible: true,
+    displayOrder: 5,
     name: 'Titilagarh Youth Wushu Club [Sample]',
     centreType: 'YOUTH UNIT',
     areaAddress: 'Titilagarh, Balangir District',
@@ -113,12 +128,13 @@ export const DEFAULT_DOJO_EXTRAS = {
       },
       {
         type: 'Photograph',
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         caption: 'Taolu routines practice',
       },
     ],
     testimonials: [
       {
+        id: 'testimonial-1',
         name: '[Sample Trainee]',
         role: 'Trainee',
         quote:

@@ -2,7 +2,7 @@
 
 Official responsive public portal for the **Balangir District Wushu Association (B.D.W.A.), Odisha, India**, built with the MERN stack following a documentation-first, design-first workflow grounded in the approved Google Stitch design system, Data Fields specification, and Admin Permission Table.
 
-> **Current Milestone:** Milestone 0 (Completed) & Milestone 1 — Complete Public Visitor Website (In Progress / Verification). Milestones 2–6 require explicit approval before starting.
+> **Current Milestone:** Milestone 0 (Completed) & Milestone 1 — Complete Public Visitor Website (Under Review). Milestones 2–6 require explicit approval before starting.
 
 ## Technology Stack
 
@@ -18,7 +18,8 @@ Balangir-Wushu-Website/
 ├── DESIGN.md                   # Extracted BDWA Stitch design system
 ├── ASSET_INVENTORY.md          # Image inventory & authenticity tracking
 ├── README.md
-├── .env.example                # Environment variable template (no secrets)
+├── client/.env.example           # Frontend environment template (no secrets)
+├── server/.env.example           # Backend environment template (no secrets)
 ├── .prettierrc                 # Prettier formatting configuration
 ├── .github/workflows/ci.yml    # GitHub Actions quality pipeline
 ├── docs/
@@ -46,14 +47,15 @@ Balangir-Wushu-Website/
 
 ## Installation & Environment Configuration
 
-1. Clone the repository and inspect `.env.example`:
+1. Inspect the environment templates:
 
-   ```bash
-   cp .env.example client/.env
-   cp server/.env.example server/.env
-   ```
+   - `client/.env.example` — frontend variables (copy to `client/.env`).
+   - `server/.env.example` — backend variables (copy to `server/.env`).
 
-   Keep `VITE_ENABLE_PUBLIC_API=false` during Milestone 1 so the visitor portal uses verified fallback datasets without requiring the Milestone 2 backend.
+   Keep `VITE_ENABLE_PUBLIC_API=false` during Milestone 1 so the visitor portal
+   uses verified fallback datasets without requiring the Milestone 2 backend.
+
+   Never commit real secrets, MongoDB credentials, or API keys.
 
 2. Install frontend dependencies:
 

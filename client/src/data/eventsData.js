@@ -8,13 +8,13 @@ export const CALENDAR_CONFIG = {
 
 export const EVENTS_LIST = [
   {
+    id: 'balangir-district-wushu-championship',
+    visible: true,
+    displayOrder: 1,
     slug: 'balangir-district-wushu-championship',
     eventName: 'Balangir District Annual Wushu Championship',
     cardTitle: 'District Wushu Championship',
     eventType: 'CHAMPIONSHIP',
-    status: 'upcoming',
-    statusLabel: 'UPCOMING',
-    dateLabel: '[Sample: Dec 20–21, 2026]',
     startDate: '2026-12-20',
     endDate: '2026-12-21',
     venue: 'Balangir Indoor Hall',
@@ -22,8 +22,14 @@ export const EVENTS_LIST = [
     shortDescription:
       'A showcase of skill, discipline and competitive spirit among Wushu athletes.',
     aboutEvent: [
-      'Organised by the Balangir District Wushu Association (B.D.W.A.), this flagship district championship brings together athletes from affiliated dojos across Balangir to compete in official Taolu and Sanda divisions.',
-      'Its primary objective is to promote disciplined martial arts sportsmanship, evaluate grassroots talent across sub-junior, junior, and senior age groups, and prepare district representatives for state-level Wushu championships.',
+      {
+        id: 'para-1',
+        text: 'Organised by the Balangir District Wushu Association (B.D.W.A.), this flagship district championship brings together athletes from affiliated dojos across Balangir to compete in official Taolu and Sanda divisions.',
+      },
+      {
+        id: 'para-2',
+        text: 'Its primary objective is to promote disciplined martial arts sportsmanship, evaluate grassroots talent across sub-junior, junior, and senior age groups, and prepare district representatives for state-level Wushu championships.',
+      },
     ],
     poster: '/assets/images/achievements/award-ceremony-2.jpg',
     featuredEvent: true,
@@ -55,7 +61,7 @@ export const EVENTS_LIST = [
         schedule: 'Mat A · 09:00 AM – 01:00 PM',
         description:
           'Barehand (Changquan, Nanquan) and weapon routines (Jian, Dao, Gunshu) judged on technique, power, and choreography.',
-        photo: '/assets/images/wushu/taolu-showcase.jpg',
+        photo: '/assets/images/wushu/taolu-showcase.webp',
       },
       {
         id: 'sub-sanda',
@@ -83,7 +89,7 @@ export const EVENTS_LIST = [
         caption: 'District Championship Arena & Mat Setup',
       },
       {
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         alt: 'Taolu Form Competition',
         caption: 'Taolu Form & Weapon Routine Competition',
       },
@@ -101,13 +107,13 @@ export const EVENTS_LIST = [
     relatedSlugs: ['taolu-competition', 'wushu-training-camp'],
   },
   {
+    id: 'taolu-competition',
+    visible: true,
+    displayOrder: 2,
     slug: 'taolu-competition',
     eventName: 'Taolu Competition',
     cardTitle: 'Taolu Competition',
     eventType: 'COMPETITION',
-    status: 'upcoming',
-    statusLabel: 'UPCOMING',
-    dateLabel: '[Sample: Jan 10, 2027]',
     startDate: '2027-01-10',
     endDate: '2027-01-10',
     venue: 'Saraswati Nagar, Balangir',
@@ -115,9 +121,12 @@ export const EVENTS_LIST = [
     shortDescription:
       'Witness precision, technique and artistic expression through Taolu performances.',
     aboutEvent: [
-      '[Sample Placeholder] Dedicated district Taolu showcase and technical seminar covering Changquan, Nanquan, Jian, Dao, and Gunshu routines.',
+      {
+        id: 'para-1',
+        text: '[Sample Placeholder] Dedicated district Taolu showcase and technical seminar covering Changquan, Nanquan, Jian, Dao, and Gunshu routines.',
+      },
     ],
-    poster: '/assets/images/wushu/taolu-showcase.jpg',
+    poster: '/assets/images/wushu/taolu-showcase.webp',
     featuredEvent: true,
     highlights: [
       {
@@ -133,12 +142,12 @@ export const EVENTS_LIST = [
         dateLabel: '[Sample Date: Jan 10, 2027]',
         schedule: 'Main Hall · 10:00 AM – 03:00 PM',
         description: 'Focused technical evaluation for junior and senior Taolu athletes.',
-        photo: '/assets/images/wushu/taolu-showcase.jpg',
+        photo: '/assets/images/wushu/taolu-showcase.webp',
       },
     ],
     gallery: [
       {
-        src: '/assets/images/wushu/taolu-showcase.jpg',
+        src: '/assets/images/wushu/taolu-showcase.webp',
         alt: 'Taolu routine performance',
         caption: 'Taolu Technical Showcase',
       },
@@ -146,20 +155,23 @@ export const EVENTS_LIST = [
     relatedSlugs: ['balangir-district-wushu-championship', 'sanda-championship'],
   },
   {
+    id: 'sanda-championship',
+    visible: true,
+    displayOrder: 3,
     slug: 'sanda-championship',
     eventName: 'Sanda Championship',
     cardTitle: 'Sanda Championship',
     eventType: 'SANDA',
-    status: 'upcoming',
-    statusLabel: 'UPCOMING',
-    dateLabel: '[Sample: Feb 6, 2027]',
     startDate: '2027-02-06',
     endDate: '2027-02-06',
     venue: 'District Training Centre',
     venueAddress: 'Balangir District Training Centre [Sample Venue]',
     shortDescription: 'Explore the competitive spirit and combat skills of Sanda athletes.',
     aboutEvent: [
-      '[Sample Placeholder] Weight-categorised Sanda combat championship designed to evaluate striking precision, defensive timing, and takedown technique under certified refereeing.',
+      {
+        id: 'para-1',
+        text: '[Sample Placeholder] Weight-categorised Sanda combat championship designed to evaluate striking precision, defensive timing, and takedown technique under certified refereeing.',
+      },
     ],
     poster: '/assets/images/wushu/sanda-showcase.jpg',
     featuredEvent: true,
@@ -181,13 +193,13 @@ export const EVENTS_LIST = [
     relatedSlugs: ['balangir-district-wushu-championship', 'wushu-training-camp'],
   },
   {
+    id: 'wushu-training-camp',
+    visible: true,
+    displayOrder: 4,
     slug: 'wushu-training-camp',
     eventName: 'Wushu Training Camp',
     cardTitle: 'Wushu Training Camp',
     eventType: 'TRAINING',
-    status: 'present',
-    statusLabel: 'ONGOING',
-    dateLabel: '[Sample: Dec 5–14, 2026]',
     startDate: '2026-12-05',
     endDate: '2026-12-14',
     venue: 'Saraswati Nagar Main Dojo',
@@ -195,7 +207,10 @@ export const EVENTS_LIST = [
     shortDescription:
       'Dedicated training sessions focused on improving athletic skills and techniques.',
     aboutEvent: [
-      '[Sample Placeholder] Ten-day intensive Taolu form refinement and Sanda sparring preparation camp at Saraswati Nagar Main Dojo.',
+      {
+        id: 'para-1',
+        text: '[Sample Placeholder] Ten-day intensive Taolu form refinement and Sanda sparring preparation camp at Saraswati Nagar Main Dojo.',
+      },
     ],
     poster: '/assets/images/dojos/bdwa-outdoor-training.webp',
     featuredEvent: true,
@@ -234,20 +249,23 @@ export const EVENTS_LIST = [
     relatedSlugs: ['balangir-district-wushu-championship', 'taolu-competition'],
   },
   {
+    id: 'annual-association-event',
+    visible: true,
+    displayOrder: 5,
     slug: 'annual-association-event',
     eventName: 'Annual Association Event',
     cardTitle: 'Annual Association Event',
     eventType: 'ASSOCIATION',
-    status: 'past',
-    statusLabel: 'COMPLETED',
-    dateLabel: 'August 29, 2026',
     startDate: '2026-08-29',
     endDate: '2026-08-29',
     venue: 'Balangir',
     venueAddress: 'Balangir, Odisha',
     shortDescription: 'Discover activities and memorable moments from the Wushu community.',
     aboutEvent: [
-      '[Sample Placeholder] Annual National Sports Day gathering uniting athletes, coaches, and parents across Balangir.',
+      {
+        id: 'para-1',
+        text: '[Sample Placeholder] Annual National Sports Day gathering uniting athletes, coaches, and parents across Balangir.',
+      },
     ],
     poster: '/assets/images/wushu/sanda-bout.jpg',
     featuredEvent: false,
@@ -257,13 +275,13 @@ export const EVENTS_LIST = [
     relatedSlugs: ['summer-grassroots-camp'],
   },
   {
+    id: 'summer-grassroots-camp',
+    visible: true,
+    displayOrder: 6,
     slug: 'summer-grassroots-camp',
     eventName: 'Summer Grassroots Camp',
     cardTitle: 'Summer Grassroots Camp',
     eventType: 'TRAINING',
-    status: 'past',
-    statusLabel: 'COMPLETED',
-    dateLabel: 'May 14–28, 2026',
     startDate: '2026-05-14',
     endDate: '2026-05-28',
     venue: 'Balangir',
@@ -271,7 +289,10 @@ export const EVENTS_LIST = [
     shortDescription:
       'Two-week foundational flexibility, stance, and basic Taolu camp for school students.',
     aboutEvent: [
-      '[Sample Placeholder] Foundational summer conditioning and introductory Wushu camp for school-age youth.',
+      {
+        id: 'para-1',
+        text: '[Sample Placeholder] Foundational summer conditioning and introductory Wushu camp for school-age youth.',
+      },
     ],
     poster: '/assets/images/wushu/wushu-journey.jpg',
     featuredEvent: false,
@@ -281,13 +302,13 @@ export const EVENTS_LIST = [
     relatedSlugs: ['inter-dojo-invitational-cup'],
   },
   {
+    id: 'inter-dojo-invitational-cup',
+    visible: true,
+    displayOrder: 7,
     slug: 'inter-dojo-invitational-cup',
     eventName: 'Inter-Dojo Invitational Cup',
     cardTitle: 'Inter-Dojo Invitational Cup',
     eventType: 'CHAMPIONSHIP',
-    status: 'past',
-    statusLabel: 'COMPLETED',
-    dateLabel: 'February 18, 2026',
     startDate: '2026-02-18',
     endDate: '2026-02-18',
     venue: 'Balangir',
@@ -295,7 +316,10 @@ export const EVENTS_LIST = [
     shortDescription:
       'Friendly district-level competition uniting local dojos across Taolu and Sanda.',
     aboutEvent: [
-      '[Sample Placeholder] Inter-dojo invitational event offering young Balangir athletes competitive stage experience.',
+      {
+        id: 'para-1',
+        text: '[Sample Placeholder] Inter-dojo invitational event offering young Balangir athletes competitive stage experience.',
+      },
     ],
     poster: '/assets/images/achievements/award-ceremony-1.jpg',
     featuredEvent: false,

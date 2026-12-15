@@ -2,13 +2,52 @@ import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { RECOGNITIONS_DATA } from '../data/siteData';
+import { ErrorBanner } from '../components/common/LoadingState';
+import { getRecognitions } from '../services/site';
 
 export default function RecognitionsPage() {
   useDocumentTitle('Recognitions & Affiliations');
-  const { data } = useFetch(() => publicApi.getRecognitions().catch(() => null), []);
-  const recognitions = data?.recognitions?.length ? data.recognitions : RECOGNITIONS_DATA;
+  const { data, loading, error, reload } = useFetch(() => getRecognitions(), []);
+
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-10">
+          <BackChevron fallbackTo="/about-us" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-10">
+          <BackChevron fallbackTo="/about-us" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 flex flex-col gap-4 h-full"
+              >
+                <div className="h-28 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-background flex flex-col items-center justify-center px-4 text-center">
+                  <div className="h-8 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+                </div>
+                <div className="flex flex-col gap-2.5 flex-1">
+                  <div className="h-4 w-1/3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+                  <div className="h-4 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+                  <div className="h-4 w-3/4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
+
+  const recognitions = data?.recognitions || [];
 
   return (
     <PageShell>
@@ -22,7 +61,7 @@ export default function RecognitionsPage() {
           <h1 className="font-headline text-display-lg-mobile md:text-display-lg tracking-wide">
             RECOGNITIONS &amp; AFFILIATIONS
           </h1>
-          <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
             Recognised institutions and governing bodies supporting the growth, development and
             promotion of Wushu.
           </p>

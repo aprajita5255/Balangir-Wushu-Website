@@ -5,24 +5,32 @@ import BackChevron from '../components/layout/BackChevron';
 import EventCalendar from '../components/events/EventCalendar';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { EVENTS_LIST } from '../data/eventsData';
+import { ErrorBanner } from '../components/common/LoadingState';
+import { getEvents } from '../services/events';
+import { formatDate } from '../utils/formatDate';
 
 const STATUS_FILTERS = [
   { key: 'all', label: 'ALL' },
   { key: 'past', label: 'PAST' },
-  { key: 'present', label: 'PRESENT' },
+  { key: 'ongoing', label: 'ONGOING' },
   { key: 'upcoming', label: 'UPCOMING' },
 ];
 
 export default function EventsPage() {
   useDocumentTitle('Events');
   const navigate = useNavigate();
-  const { data } = useFetch(() => publicApi.getEvents().catch(() => null), []);
-  const events = data?.events?.length ? data.events : EVENTS_LIST;
+  const { data, loading, error, reload } = useFetch(() => getEvents(), []);
+  const events = useMemo(() => data?.events || [], [data]);
 
   const [filter, setFilter] = useState('all');
   const trackRef = useRef(null);
+
+  const eventDateText = (ev) => {
+    if (!ev.startDate) return '';
+    const start = formatDate(ev.startDate);
+    if (!ev.endDate || ev.endDate === ev.startDate) return start;
+    return `${start} – ${formatDate(ev.endDate)}`;
+  };
 
   const filtered = useMemo(() => {
     if (filter === 'all') return events;
@@ -35,6 +43,30 @@ export default function EventsPage() {
     const step = Math.max(292, Math.floor(track.clientWidth * 0.75));
     track.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
+
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-8">
+          <BackChevron fallbackTo="/" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-8">
+          <BackChevron fallbackTo="/" />
+          <div className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-8 text-center flex flex-col items-center gap-3">
+            <div className="h-8 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high animate-pulse" />
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
@@ -188,7 +220,7 @@ export default function EventsPage() {
                               : 'text-light-crimson-text dark:text-dark-crimson-text'
                           }`}
                         >
-                          {ev.statusLabel}
+                          {ev.status}
                         </span>
                       </div>
                       <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
@@ -202,7 +234,7 @@ export default function EventsPage() {
                           >
                             calendar_today
                           </span>
-                          <span>{ev.dateLabel}</span>
+                          <span>{eventDateText(ev)}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span

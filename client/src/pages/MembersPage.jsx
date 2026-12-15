@@ -3,10 +3,8 @@ import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { SkeletonGrid } from '../components/common/LoadingState';
-import { MEMBERS_LIST } from '../data/membersData';
-import { PARTNERS_SPONSORS, SITE_CONFIG } from '../data/siteData';
+import { ErrorBanner, SkeletonGrid } from '../components/common/LoadingState';
+import { getMembers, getSiteConfig } from '../services/members';
 
 function MemberCard({ member, isMobile = false }) {
   const isVerified = member.slug === 'yudhisthir-gurhandi';
@@ -21,7 +19,7 @@ function MemberCard({ member, isMobile = false }) {
       } flex items-center gap-4`}
     >
       <img
-        src={member.photo || SITE_CONFIG.logo}
+        src={member.photo || getSiteConfig().logo}
         alt={member.name}
         loading="lazy"
         className="w-16 h-16 rounded-md object-cover border border-light-outline-variant dark:border-white/10 shrink-0 bg-light-surface-container-high dark:bg-dark-surface-container-high"
@@ -59,10 +57,32 @@ function MemberCard({ member, isMobile = false }) {
 
 export default function MembersPage() {
   useDocumentTitle('Association Members');
-  const { data, loading } = useFetch(() => publicApi.getMembers().catch(() => null), []);
+  const { data, loading, error, reload } = useFetch(() => getMembers(), []);
 
-  const members = data?.members?.length ? data.members : MEMBERS_LIST;
-  const partners = data?.partners?.length ? data.partners : PARTNERS_SPONSORS;
+  if (error) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-10">
+          <BackChevron fallbackTo="/about-us" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell>
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-12 flex flex-col gap-10">
+          <BackChevron fallbackTo="/about-us" />
+          <SkeletonGrid count={3} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  const members = data?.members || [];
+  const partners = data?.partners || [];
 
   const level1 = members.filter((m) => m.group === 'Top Leadership');
   const level2 = members.filter((m) => m.group === 'Senior Office Bearers');
@@ -84,13 +104,23 @@ export default function MembersPage() {
             ASSOCIATION MEMBERS
           </h1>
           <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Meet the people behind Balangir District Wushu Association. Discover the leadership,
-            committee members and individuals working together to strengthen the Wushu community.
+            {getSiteConfig().membersIntro}
           </p>
         </section>
 
-        {loading && !data ? (
-          <SkeletonGrid count={3} />
+        {members.length === 0 ? (
+          <section className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-8 sm:p-12 text-center flex flex-col items-center gap-4">
+            <span
+              className="material-symbols-outlined text-4xl text-light-crimson-text dark:text-dark-crimson-text"
+              aria-hidden="true"
+            >
+              people
+            </span>
+            <h2 className="font-title text-title-lg">No members found.</h2>
+            <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Member details will appear here once published.
+            </p>
+          </section>
         ) : (
           <>
             {/* Desktop & Tablet Organisational Hierarchy */}

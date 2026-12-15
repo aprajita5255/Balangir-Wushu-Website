@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   associationName: 'Balangir District Wushu Association',
   shortName: 'B.D.W.A.',
-  logo: '/assets/images/logo/bdwa-logo.png',
+  logo: '/assets/images/logo/bdwa-logo-256.webp',
   address: 'PF38+9GP, Saraswati Nagar, Balangir, Odisha 767002, India',
   plusCode: 'PF38+9GP',
   coordinates: { lat: 20.703463, lng: 83.466328 },
@@ -12,6 +12,16 @@ export const SITE_CONFIG = {
   footerDescription:
     'Promoting Taolu and Sanda excellence, athlete discipline, and grassroots Wushu training across Balangir district, Odisha.',
   copyrightText: '© 2026 Balangir District Wushu Association (B.D.W.A.). All rights reserved.',
+  membersIntro:
+    'Meet the people behind Balangir District Wushu Association. Discover the leadership, committee members and individuals working together to strengthen the Wushu community.',
+  faqsIntro:
+    'Answers to common questions about Wushu, Taolu and Sanda disciplines, joining a dojo in Balangir, and participating in competitions.',
+  socialLinks: {
+    facebook: 'https://facebook.com/bdwa-sample',
+    twitter: 'https://twitter.com/bdwa-sample',
+    instagram: 'https://instagram.com/bdwa-sample',
+    youtube: 'https://youtube.com/@bdwa-sample',
+  },
 };
 
 export const HERO_DATA = {
@@ -24,7 +34,7 @@ export const HERO_DATA = {
   mainButtonLink: '/events',
   secondButtonText: 'Join Training',
   secondButtonLink: '/dojos',
-  heroImage: '/assets/images/wushu/hero-athlete.png',
+  heroImage: '/assets/images/wushu/hero-athlete.webp',
 };
 
 export const QUICK_NAV_CARDS = [
@@ -59,7 +69,7 @@ export const QUICK_NAV_CARDS = [
     id: 'qn-gallery',
     cardTitle: 'Photo & Video Gallery',
     shortDescription: 'Browse Taolu, Sanda, and district championship highlights.',
-    cardImage: '/assets/images/wushu/taolu-showcase.jpg',
+    cardImage: '/assets/images/wushu/taolu-showcase.webp',
     cardLink: '/gallery',
     displayOrder: 4,
     showCard: true,
@@ -75,12 +85,12 @@ export const ABOUT_DATA = {
   wushuPreviewHeading: 'Discover Wushu',
   wushuPreviewIntro:
     'Sport Wushu combines choreographed Taolu routines (barehand and weaponry) with full-contact Sanda free-fighting combat.',
-  wushuPreviewPhoto: '/assets/images/wushu/taolu-showcase.jpg',
+  wushuPreviewPhoto: '/assets/images/wushu/taolu-showcase.webp',
   wushuIntro1:
     'Wushu, also known as Kung Fu, is a collective term for the martial art practices that originated and developed in China. Over thousands of years, it has evolved into diverse styles and systems, each with its own techniques, principles, tactics and methods. Beyond combat and self-defence, Wushu emphasises the development of physical strength, mental discipline and personal well-being.',
   wushuIntro2:
     'Today, Wushu is practised in various forms, from preserving traditional martial arts and promoting health to international competitive sport. Sport Wushu is broadly divided into two disciplines: Taolu (Routines Competition), which showcases choreographed martial arts techniques, and Sanda (Free-Fighting Competition), which focuses on combat skills.',
-  taoluImage: '/assets/images/wushu/taolu-showcase.jpg',
+  taoluImage: '/assets/images/wushu/taolu-showcase.webp',
   sandaImage: '/assets/images/wushu/sanda-showcase.jpg',
   associationHeading: 'BALANGIR DISTRICT WUSHU ASSOCIATION',
   associationIntro1:
@@ -152,7 +162,7 @@ export const PARTNERS_SPONSORS = [
   },
   {
     name: 'Odisha Sports & Youth Services',
-    logo: '/assets/images/sponsors/sponsor-osys.png',
+    logo: '/assets/images/sponsors/sponsor-osys.webp',
     type: 'Supporting Organisation',
   },
   {
@@ -182,7 +192,7 @@ export const PARTNERS_SPONSORS = [
   },
   {
     name: 'Khelo India',
-    logo: '/assets/images/sponsors/sponsor-khelo-india.png',
+    logo: '/assets/images/sponsors/sponsor-khelo-india.webp',
     type: 'Supporting Organisation',
   },
   {
@@ -192,7 +202,7 @@ export const PARTNERS_SPONSORS = [
   },
   {
     name: 'International Olympic Committee',
-    logo: '/assets/images/sponsors/sponsor-ioc.png',
+    logo: '/assets/images/sponsors/sponsor-ioc.webp',
     type: 'Supporting Organisation',
   },
   {
@@ -201,3 +211,19 @@ export const PARTNERS_SPONSORS = [
     type: 'Supporting Organisation',
   },
 ];
+
+export const HOME_SECTION_VISIBILITY = {
+  hero: true,
+  quickNav: true,
+  about: true,
+  featuredEvents: true,
+  latestNews: true,
+  achievements: true,
+  featuredDojos: true,
+  partners: true,
+  gallery: true,
+  testimonials: true,
+  brochure: true,
+  faqs: true,
+  liveUpdates: true,
+};

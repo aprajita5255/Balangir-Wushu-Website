@@ -1,6 +1,8 @@
 export const ACHIEVEMENTS_LIST = [
   {
     id: 'ach-1',
+    visible: true,
+    displayOrder: 1,
     level: 'state',
     ageGroup: 'Junior',
     medal: 'Gold',
@@ -15,11 +17,13 @@ export const ACHIEVEMENTS_LIST = [
       '[Sample Placeholder] First-place routine performance representing Balangir District in Junior Changquan and Straight Sword.',
     fullAchievementStory:
       '[Sample Placeholder] Representing Balangir District after qualifying at district selection trials, the athlete delivered a clean Changquan and Jian routine across all mandatory difficulty elements.',
-    photo: '/assets/images/wushu/taolu-showcase.jpg',
+    photo: '/assets/images/wushu/taolu-showcase.webp',
     featured: true,
   },
   {
     id: 'ach-2',
+    visible: true,
+    displayOrder: 2,
     level: 'state',
     ageGroup: 'Senior',
     medal: 'Silver',
@@ -39,6 +43,8 @@ export const ACHIEVEMENTS_LIST = [
   },
   {
     id: 'ach-3',
+    visible: true,
+    displayOrder: 3,
     level: 'national',
     ageGroup: 'Junior',
     medal: 'Bronze',
@@ -58,6 +64,8 @@ export const ACHIEVEMENTS_LIST = [
   },
   {
     id: 'ach-4',
+    visible: true,
+    displayOrder: 4,
     level: 'national',
     ageGroup: 'Super Junior',
     medal: 'Bronze',
@@ -77,6 +85,8 @@ export const ACHIEVEMENTS_LIST = [
   },
   {
     id: 'ach-5',
+    visible: true,
+    displayOrder: 5,
     level: 'international',
     ageGroup: 'Senior',
     medal: 'Gold',
@@ -96,6 +106,8 @@ export const ACHIEVEMENTS_LIST = [
   },
   {
     id: 'ach-6',
+    visible: true,
+    displayOrder: 6,
     level: 'state',
     ageGroup: 'Super Junior',
     medal: 'Bronze',

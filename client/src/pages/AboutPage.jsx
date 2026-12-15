@@ -3,13 +3,47 @@ import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
-import { publicApi } from '../api/publicApi';
-import { ABOUT_DATA } from '../data/siteData';
+import { ErrorBanner } from '../components/common/LoadingState';
+import { getAbout, getBrochure } from '../services/site';
+import { BrochurePreview } from '../components/home';
 
 export default function AboutPage() {
   useDocumentTitle('About Us');
-  const { data } = useFetch(() => publicApi.getAbout().catch(() => null), []);
-  const about = { ...ABOUT_DATA, ...(data?.about || {}) };
+  const { data, loading, error, reload } = useFetch(() => getAbout(), []);
+
+  if (error) {
+    return (
+      <PageShell glowStyle="radial-gradient(circle at 90% 42%, rgba(110, 0, 0, 0.45) 0%, rgba(110, 0, 0, 0.14) 35%, rgba(0, 0, 0, 0) 68%)">
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-10 flex flex-col gap-8">
+          <BackChevron fallbackTo="/" />
+          <ErrorBanner message={error.message} onRetry={reload} />
+        </main>
+      </PageShell>
+    );
+  }
+
+  if (loading) {
+    return (
+      <PageShell glowStyle="radial-gradient(circle at 90% 42%, rgba(110, 0, 0, 0.45) 0%, rgba(110, 0, 0, 0.14) 35%, rgba(0, 0, 0, 0) 68%)">
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-6 pt-6 pb-10 flex flex-col gap-8">
+          <BackChevron fallbackTo="/" />
+          <div className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 sm:p-7 flex flex-col gap-5 h-full">
+            <div className="h-4 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-6 w-3/4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-4 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+          </div>
+          <div className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 sm:p-7 flex flex-col gap-5 h-full">
+            <div className="h-4 w-24 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-6 w-3/4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+            <div className="h-4 w-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
+
+  const about = data?.about;
+  const brochure = getBrochure();
 
   return (
     <PageShell glowStyle="radial-gradient(circle at 90% 42%, rgba(110, 0, 0, 0.45) 0%, rgba(110, 0, 0, 0.14) 35%, rgba(0, 0, 0, 0) 68%)">
@@ -137,9 +171,9 @@ export default function AboutPage() {
                 INSIDE ASSOCIATION :
               </span>
               <div className="grid grid-cols-2 gap-4">
-                {about.insideImages.map((img, i) => (
+                {about.insideImages.map((img) => (
                   <div
-                    key={i}
+                    key={img.src}
                     className="w-full h-44 rounded-sm overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant"
                   >
                     <img
@@ -154,6 +188,9 @@ export default function AboutPage() {
             </div>
           </article>
         </section>
+
+        {/* Brochure Section */}
+        <BrochurePreview brochure={brochure} />
       </main>
     </PageShell>
   );
