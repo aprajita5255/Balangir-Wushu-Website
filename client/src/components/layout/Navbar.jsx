@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../../hooks/useTheme';
-import { SITE_CONFIG } from '../../data/siteData';
+import { siteConfig } from '../../services/site';
 
 const PRIMARY_LINKS = [
   { to: '/', label: 'Home' },
@@ -99,7 +99,7 @@ export default function Navbar({ isHome = false }) {
           aria-label="Balangir District Wushu Association Home"
         >
           <img
-            src={SITE_CONFIG.logo}
+            src={siteConfig.logo}
             alt="BDWA Logo"
             className={
               isHome
