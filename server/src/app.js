@@ -27,7 +27,7 @@ app.use((req, res) => {
   res.status(404).json({ status: 'error', error: 'Not found' });
 });
 
-const errorHandler = (err, req, res, next) => {
+const errorHandler = (err, req, res, _next) => {
   console.error(err);
   const status = err.status || err.statusCode || 500;
   if (status >= 500) {
