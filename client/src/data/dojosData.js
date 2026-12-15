@@ -45,6 +45,15 @@ export const DOJOS_LIST = [
     shortDescription:
       'District headquarters offering beginner fundamentals, junior conditioning, and state-level squad preparation.',
     photo: '/assets/images/association/bdwa-association-banner.webp',
+    fullAddress: 'PF38+9GP, Saraswati Nagar, Balangir, Odisha 767002, India',
+    mapLink: 'https://www.google.com/maps/dir/?api=1&destination=20.703463,83.466328',
+    disciplinesOffered: 'Both (Taolu & Sanda)',
+    trainingDays: '[Sample Placeholder: Monday to Saturday]',
+    morningSession: '[Sample Schedule: 6:00 AM – 8:00 AM · Flexibility, Stances & Taolu]',
+    eveningSession: '[Sample Schedule: 5:00 PM – 7:00 PM · Sanda & Conditioning]',
+    facilities:
+      '[Sample Placeholder: Competition-grade training mats, Sanda heavy bags, basic weaponry practice area]',
+    contactInfo: '[Sample Placeholder: Contact BDWA Office for trial session timings]',
   },
   {
     id: 'balangir-town-wushu-centre',
@@ -59,6 +68,14 @@ export const DOJOS_LIST = [
     shortDescription:
       'Morning outdoor conditioning, flexibility drills, and basic Taolu forms for school and college athletes.',
     photo: '/assets/images/dojos/bdwa-outdoor-training.webp',
+    fullAddress: '[Sample Address: Tikrapara, Balangir]',
+    mapLink: '[Sample Map Link]',
+    disciplinesOffered: '[Sample: Taolu & Conditioning]',
+    trainingDays: '[Sample Placeholder: Monday to Saturday]',
+    morningSession: '[Sample Schedule: 6:00 AM – 8:00 AM · Flexibility & Taolu]',
+    eveningSession: '',
+    facilities: '[Sample Placeholder: Basic training mats and conditioning area]',
+    contactInfo: '[Sample Placeholder: Contact BDWA Office for trial session timings]',
   },
   {
     id: 'district-sanda-combat-unit',
@@ -73,6 +90,14 @@ export const DOJOS_LIST = [
     shortDescription:
       'Focused pad work, takedown defence, and structured Sanda sparring for junior and senior competitors.',
     photo: '/assets/images/wushu/sanda-bout.jpg',
+    fullAddress: '[Sample Address: Rugudipada, Balangir]',
+    mapLink: '',
+    disciplinesOffered: '[Sample: Sanda Free-Fighting]',
+    trainingDays: '[Sample Placeholder: Monday to Saturday]',
+    morningSession: '',
+    eveningSession: '[Sample Schedule: 5:00 PM – 7:00 PM · Sanda & Conditioning]',
+    facilities: '[Sample Placeholder: Sanda heavy bags and protective gear area]',
+    contactInfo: '',
   },
   {
     id: 'patnagarh-wushu-academy',
@@ -87,6 +112,14 @@ export const DOJOS_LIST = [
     shortDescription:
       'Evening grassroots training hub serving Patnagarh youth with foundational stances and Taolu routines.',
     photo: '/assets/images/wushu/taolu-showcase.webp',
+    fullAddress: '[Sample Address: Patnagarh, Balangir District]',
+    mapLink: '',
+    disciplinesOffered: '[Sample: Taolu Fundamentals]',
+    trainingDays: '[Sample Placeholder: Monday to Saturday]',
+    morningSession: '',
+    eveningSession: '[Sample Schedule: 5:00 PM – 7:00 PM · Taolu & Conditioning]',
+    facilities: '[Sample Placeholder: Basic training mats]',
+    contactInfo: '',
   },
   {
     id: 'titilagarh-youth-wushu-club',
@@ -101,6 +134,14 @@ export const DOJOS_LIST = [
     shortDescription:
       'Sub-junior and junior Wushu fitness, discipline, and district championship selection preparation.',
     photo: '/assets/images/wushu/wushu-journey.jpg',
+    fullAddress: '[Sample Address: Titilagarh, Balangir District]',
+    mapLink: '',
+    disciplinesOffered: '[Sample: Sub-Junior & Junior Training]',
+    trainingDays: '[Sample Placeholder: Monday to Saturday]',
+    morningSession: '[Sample Schedule: 6:00 AM – 8:00 AM · Fitness & Stances]',
+    eveningSession: '',
+    facilities: '[Sample Placeholder: Basic training area]',
+    contactInfo: '',
   },
 ];
 
