@@ -16,12 +16,7 @@ export const SITE_CONFIG = {
     'Meet the people behind Balangir District Wushu Association. Discover the leadership, committee members and individuals working together to strengthen the Wushu community.',
   faqsIntro:
     'Answers to common questions about Wushu, Taolu and Sanda disciplines, joining a dojo in Balangir, and participating in competitions.',
-  socialLinks: {
-    facebook: 'https://facebook.com/bdwa-sample',
-    twitter: 'https://twitter.com/bdwa-sample',
-    instagram: 'https://instagram.com/bdwa-sample',
-    youtube: 'https://youtube.com/@bdwa-sample',
-  },
+  socialLinks: [],
 };
 
 export const HERO_DATA = {
@@ -154,63 +149,7 @@ export const RECOGNITIONS_DATA = [
   },
 ];
 
-export const PARTNERS_SPONSORS = [
-  {
-    name: 'Wushu Association of Odisha',
-    logo: '/assets/images/sponsors/sponsor-wao.png',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'Odisha Sports & Youth Services',
-    logo: '/assets/images/sponsors/sponsor-osys.webp',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'Wushu Association of India',
-    logo: '/assets/images/sponsors/sponsor-wai.png',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'International Wushu Federation',
-    logo: '/assets/images/sponsors/sponsor-iwuf.png',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'Wushu Federation of Asia',
-    logo: '/assets/images/sponsors/sponsor-wfa.png',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'Ministry of Youth Affairs & Sports',
-    logo: '/assets/images/sponsors/sponsor-myas.png',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'Sports Authority of India',
-    logo: '/assets/images/sponsors/sponsor-sai.png',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'Khelo India',
-    logo: '/assets/images/sponsors/sponsor-khelo-india.webp',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'Indian Olympic Association',
-    logo: '/assets/images/sponsors/sponsor-ioa.png',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'International Olympic Committee',
-    logo: '/assets/images/sponsors/sponsor-ioc.webp',
-    type: 'Supporting Organisation',
-  },
-  {
-    name: 'The World Games',
-    logo: '/assets/images/sponsors/sponsor-world-games.png',
-    type: 'Supporting Organisation',
-  },
-];
+export const PARTNERS_SPONSORS = [];
 
 export const HOME_SECTION_VISIBILITY = {
   hero: true,
@@ -220,7 +159,7 @@ export const HOME_SECTION_VISIBILITY = {
   latestNews: true,
   achievements: true,
   featuredDojos: true,
-  partners: true,
+  partners: false,
   gallery: true,
   testimonials: true,
   brochure: true,

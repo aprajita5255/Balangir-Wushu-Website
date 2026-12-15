@@ -49,13 +49,14 @@ export const NEWS_ARTICLES = [
     visible: true,
     displayOrder: 1,
     slug: 'balangir-contingent-state-trials',
-    headline: 'Balangir District Wushu Contingent Prepares for State-Level Taolu & Sanda Trials',
+    headline:
+      '[Sample] Balangir District Wushu Contingent Prepares for State-Level Taolu & Sanda Trials',
     shortSummary:
-      'Under the supervision of General Secretary Yudhisthir Gurhandi and district coaching staff, junior and senior athletes across Balangir completed intensive routine and sparring evaluations ahead of the Odisha State Wushu Championship.',
+      'Junior and senior athletes across Balangir completed routine and sparring evaluations ahead of the Odisha State Wushu Championship.',
     fullArticle: [
       {
         id: 'para-1',
-        text: 'Athletes from affiliated training centres across Balangir district gathered this week for final technical assessments ahead of the Odisha State Wushu Championship. Supervised by Balangir District Wushu Association General Secretary Yudhisthir Gurhandi and senior technical officials, the camp evaluated both choreographed Taolu routines and Sanda combat bouts.',
+        text: 'Athletes from affiliated training centres across Balangir district gathered this week for final technical assessments ahead of the Odisha State Wushu Championship. The camp evaluated both choreographed Taolu routines and Sanda combat bouts.',
       },
       {
         id: 'para-2',
@@ -66,8 +67,6 @@ export const NEWS_ARTICLES = [
         text: '[Sample Placeholder Update] Final squad lists and travel schedules for the selected sub-junior, junior, and senior representatives will be circulated to respective dojo coaches following verification with the Wushu Association of Odisha.',
       },
     ],
-    highlightedQuote:
-      'Consistent stance fundamentals and disciplined preparation across every Balangir dojo remain the foundation of our district squad.',
     mainPhoto: '/assets/images/wushu/taolu-showcase.webp',
     mainPhotoCaption:
       'Balangir district Taolu athletes performing synchronized routines during pre-state technical evaluations.',
@@ -86,7 +85,7 @@ export const NEWS_ARTICLES = [
     date: '2026-11-18',
     category: 'championships',
     categoryLabel: 'CHAMPIONSHIPS',
-    authorSource: 'Balangir District Wushu Association · Official District Dispatch',
+    authorSource: 'BDWA Office [Sample]',
     featuredStory: true,
     placement: 'lead',
     relatedSlugs: ['sanda-conditioning-camp-concludes', 'annual-district-championship-schedule'],

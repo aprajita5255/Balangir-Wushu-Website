@@ -102,6 +102,11 @@ The **Website Data Fields** document is the authority for all content schemas:
 4. **Homepage previews** must import and reuse the canonical section datasets (`src/data/`) rather than duplicating content.
 5. **Event Calendar** must pull names, dates, and venues directly from Event Records and support hover (and click/focus) interaction to update the Event Information Frame.
 6. **Sub-events** must preserve parent-event relationships; **Gallery media** must preserve album relationships; YouTube videos must support safe embed URLs.
+7. **Never attach** a real person's name, quotation, designation, or official statement to sample content without association confirmation.
+8. **Clearly mark** all unverified news and editorial content as `[Sample]`.
+9. **Never present** an organization as an official affiliate, sponsor, or partner without confirmation from the association.
+10. **Never publish** social media links unless their ownership by BDWA has been confirmed.
+11. **When official information is unavailable**, hide the relevant section or leave the data empty rather than inventing information.
 
 ## 7. Code & File Conventions
 
