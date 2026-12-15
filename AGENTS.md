@@ -60,10 +60,12 @@ Balangir-Wushu-Website/
 │   └── src/
 │       ├── api/
 │       ├── components/{common,layout,events,home}/
+│       ├── config/
 │       ├── context/
 │       ├── data/
 │       ├── hooks/
 │       ├── pages/
+│       ├── services/
 │       ├── utils/
 │       └── test/
 └── server/
@@ -102,6 +104,12 @@ The **Website Data Fields** document is the authority for all content schemas:
 4. **Homepage previews** must import and reuse the canonical section datasets (`src/data/`) rather than duplicating content.
 5. **Event Calendar** must pull names, dates, and venues directly from Event Records and support hover (and click/focus) interaction to update the Event Information Frame.
 6. **Sub-events** must preserve parent-event relationships; **Gallery media** must preserve album relationships; YouTube videos must support safe embed URLs.
+7. **Never attach** a real person's name, quotation, designation, or official statement to sample content without association confirmation.
+8. **Clearly mark** all unverified news and editorial content as `[Sample]`.
+9. **Never present** an organization as an official affiliate, sponsor, or partner without confirmation from the association.
+10. **Never publish** social media links unless their ownership by BDWA has been confirmed.
+11. **When official information is unavailable**, hide the relevant section or leave the data empty rather than inventing information.
+12. **Never invent fallback values** for missing website data. Do not display an unrelated address, map link, contact number, training schedule, discipline, or facility as a fallback. When a field is empty or unavailable, hide its corresponding line, label, button, or section. Preserve existing loading, error, and empty states.
 
 ## 7. Code & File Conventions
 
@@ -116,6 +124,9 @@ The **Website Data Fields** document is the authority for all content schemas:
   - Preserve image proportions and transparency where applicable.
   - Never replace genuine association assets with invented or AI-generated assets without approval.
 - Run `npm run check` (lint + format check + tests + production build) before marking any task or milestone complete.
+- **Never hardcode dates** in components when the date depends on the current day, month, or year. Anything dependent on "now" must use the current date dynamically. Event status, calendar navigation, and upcoming-event selection must derive from actual date data.
+- Only the `services/` layer should read from `data/` or `api/`, following the existing architecture. Pages and UI components must consume data through the appropriate service functions. Do not introduce new direct data imports into pages or components. Keep API access and the public API configuration centralized.
+- **Every new automated check must be tested by deliberately creating a failing condition at least once.** Verify that the check returns a non-zero exit code when the condition is violated. Remove temporary test files after the negative test. Run the check again to confirm normal success.
 
 ## 8. Current Milestone Status
 
@@ -149,6 +160,7 @@ The **Website Data Fields** document is the authority for all content schemas:
 - Do not amend or overwrite previous commits without approval.
 - Do not push without explicit approval.
 - Review staged changes before committing.
+- Do not commit editor-specific settings or temporary agent configuration folders. Do not commit unused images, duplicate assets, or generated temporary files. Keep `.gitignore` updated for local tooling and generated files. Remove obsolete files only after verifying they are unused. Preserve original assets outside the repository when required by the project owner.
 
 ## 11. Security Rules
 
@@ -160,6 +172,7 @@ The **Website Data Fields** document is the authority for all content schemas:
 - Avoid unsafe HTML injection and insecure URL handling (only allow `https:` URLs for social links and external references).
 - Follow the existing authentication and authorization architecture.
 - Do not expose private admin functionality to public users (`Admin Login` remains a disabled visual placeholder only in Milestone 1).
+- Never copy values from `.env` files into any file, report, commit or message. Write the variable name only, for example `MONGODB_URI`.
 
 ## 12. Architecture Update Rule
 

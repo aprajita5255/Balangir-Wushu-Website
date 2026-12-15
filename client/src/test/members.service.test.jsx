@@ -28,7 +28,7 @@ describe('services/members', () => {
   it('getMembers returns local data when flag is off', async () => {
     const result = await getMembers();
     expect(result.members).toHaveLength(9);
-    expect(result.partners).toHaveLength(11);
+    expect(result.partners).toHaveLength(0);
     expect(publicApi.getMembers).not.toHaveBeenCalled();
   });
 

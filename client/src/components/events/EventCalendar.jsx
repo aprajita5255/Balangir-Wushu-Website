@@ -9,8 +9,15 @@ import { CalendarEventInfoFrame } from './CalendarEventInfoFrame';
 export default function EventCalendar({ events = [] }) {
   const [viewMode, setViewMode] = useState(CALENDAR_CONFIG.startingView);
   const [statusFilter, setStatusFilter] = useState(CALENDAR_CONFIG.startingFilter);
-  const [cursorDate, setCursorDate] = useState(() => new Date(2026, 11, 13));
-  const [hoveredDate, setHoveredDate] = useState('2026-12-20');
+
+  const upcomingEvents = events.filter((e) => e.status === 'upcoming');
+  const sortedUpcoming = [...upcomingEvents].sort((a, b) =>
+    String(a.startDate || '').localeCompare(String(b.startDate || ''))
+  );
+  const initialHoveredDate = sortedUpcoming[0] ? sortedUpcoming[0].startDate : null;
+
+  const [cursorDate, setCursorDate] = useState(() => new Date());
+  const [hoveredDate, setHoveredDate] = useState(initialHoveredDate);
 
   const filteredEvents = useMemo(() => {
     if (statusFilter === 'Upcoming') {

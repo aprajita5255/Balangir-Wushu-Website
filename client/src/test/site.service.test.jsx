@@ -97,7 +97,7 @@ describe('services/site', () => {
 
   it('getPartnersSponsors returns local data', async () => {
     const result = getPartnersSponsors();
-    expect(result).toHaveLength(11);
+    expect(result).toHaveLength(0);
   });
 
   it('getSiteConfig returns local data', async () => {
