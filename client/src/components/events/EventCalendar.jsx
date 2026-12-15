@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CALENDAR_CONFIG } from '../../data/eventsData';
+import { calendarConfig } from '../../services/events';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_NAMES = [
@@ -32,8 +32,8 @@ function eventSpansDate(event, isoDate) {
 }
 
 export default function EventCalendar({ events = [] }) {
-  const [viewMode, setViewMode] = useState(CALENDAR_CONFIG.startingView); // Month | Week | List
-  const [statusFilter, setStatusFilter] = useState(CALENDAR_CONFIG.startingFilter); // All | Upcoming | Past
+  const [viewMode, setViewMode] = useState(calendarConfig.startingView); // Month | Week | List
+  const [statusFilter, setStatusFilter] = useState(calendarConfig.startingFilter); // All | Upcoming | Past
   const [cursorDate, setCursorDate] = useState(() => new Date(2026, 11, 13)); // Dec 2026
   const [hoveredDate, setHoveredDate] = useState('2026-12-20');
 
@@ -108,7 +108,7 @@ export default function EventCalendar({ events = [] }) {
     });
   };
 
-  if (!CALENDAR_CONFIG.showCalendar) return null;
+  if (!calendarConfig.showCalendar) return null;
 
   return (
     <section
@@ -125,10 +125,10 @@ export default function EventCalendar({ events = [] }) {
             id="event-calendar-heading"
             className="font-headline text-headline-lg-mobile md:text-headline-lg tracking-wide"
           >
-            {CALENDAR_CONFIG.calendarHeading.toUpperCase()}
+            {calendarConfig.calendarHeading.toUpperCase()}
           </h2>
           <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            {CALENDAR_CONFIG.shortInstruction}
+            {calendarConfig.shortInstruction}
           </p>
         </div>
 
