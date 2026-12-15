@@ -5,7 +5,10 @@ import { PARTNERS_SPONSORS, SITE_CONFIG } from '../data/siteData';
 
 export async function getMembers() {
   if (isPublicApiEnabled()) return publicApi.getMembers();
-  return { members: MEMBERS_LIST, partners: PARTNERS_SPONSORS };
+  const visibleMembers = MEMBERS_LIST.filter((m) => m.visible !== false).sort(
+    (a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
+  );
+  return { members: visibleMembers, partners: PARTNERS_SPONSORS };
 }
 
 export async function getMemberBySlug(slug) {

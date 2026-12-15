@@ -4,7 +4,10 @@ import { DOJOS_LIST, TOWN_LOCALITIES, DISTRICT_CENTRES } from '../data/dojosData
 
 export async function getDojos(params = {}) {
   if (isPublicApiEnabled()) return publicApi.getDojos(params);
-  return { dojos: DOJOS_LIST };
+  const visibleDojos = DOJOS_LIST.filter((d) => d.visible !== false).sort(
+    (a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
+  );
+  return { dojos: visibleDojos };
 }
 
 export async function getDojoBySlug(slug) {

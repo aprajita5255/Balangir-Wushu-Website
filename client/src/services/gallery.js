@@ -4,9 +4,12 @@ import { FEATURED_CAROUSEL_PHOTOS, GALLERY_ALBUMS, VIDEO_GALLERY } from '../data
 
 export async function getGallery() {
   if (isPublicApiEnabled()) return publicApi.getGallery();
+  const visibleAlbums = GALLERY_ALBUMS.filter((a) => a.visible !== false).sort(
+    (a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
+  );
   return {
     featuredPhotos: FEATURED_CAROUSEL_PHOTOS,
-    albums: GALLERY_ALBUMS,
+    albums: visibleAlbums,
     videos: VIDEO_GALLERY,
   };
 }

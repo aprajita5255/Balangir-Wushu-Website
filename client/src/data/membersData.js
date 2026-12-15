@@ -1,6 +1,8 @@
 export const MEMBERS_LIST = [
   {
+    id: 'president',
     slug: 'president',
+    visible: true,
     name: '[Sample Member Name]',
     position: 'President',
     group: 'Top Leadership',
@@ -9,7 +11,9 @@ export const MEMBERS_LIST = [
     displayOrder: 1,
   },
   {
+    id: 'vice-president',
     slug: 'vice-president',
+    visible: true,
     name: '[Sample Vice President]',
     position: 'Vice President',
     group: 'Senior Office Bearers',
@@ -18,7 +22,9 @@ export const MEMBERS_LIST = [
     displayOrder: 2,
   },
   {
+    id: 'yudhisthir-gurhandi',
     slug: 'yudhisthir-gurhandi',
+    visible: true,
     name: 'Yudhisthir Gurhandi',
     position: 'General Secretary',
     group: 'Senior Office Bearers',
@@ -27,7 +33,9 @@ export const MEMBERS_LIST = [
     displayOrder: 3,
   },
   {
+    id: 'treasurer',
     slug: 'treasurer',
+    visible: true,
     name: '[Sample Treasurer]',
     position: 'Treasurer',
     group: 'Senior Office Bearers',
@@ -36,7 +44,9 @@ export const MEMBERS_LIST = [
     displayOrder: 4,
   },
   {
+    id: 'joint-secretary',
     slug: 'joint-secretary',
+    visible: true,
     name: '[Sample Joint Secretary]',
     position: 'Joint Secretary',
     group: 'Other Office Bearers',
@@ -45,7 +55,9 @@ export const MEMBERS_LIST = [
     displayOrder: 5,
   },
   {
+    id: 'head-coach',
     slug: 'head-coach',
+    visible: true,
     name: '[Sample Coach Name]',
     position: 'Coaching & Technical',
     group: 'Other Office Bearers',
@@ -54,7 +66,9 @@ export const MEMBERS_LIST = [
     displayOrder: 6,
   },
   {
+    id: 'exec-1',
     slug: 'exec-1',
+    visible: true,
     name: '[Sample Member 1]',
     position: 'Executive Member',
     group: 'Executive Committee',
@@ -63,7 +77,9 @@ export const MEMBERS_LIST = [
     displayOrder: 7,
   },
   {
+    id: 'exec-2',
     slug: 'exec-2',
+    visible: true,
     name: '[Sample Member 2]',
     position: 'Executive Member',
     group: 'Executive Committee',
@@ -72,7 +88,9 @@ export const MEMBERS_LIST = [
     displayOrder: 8,
   },
   {
+    id: 'exec-3',
     slug: 'exec-3',
+    visible: true,
     name: '[Sample Member 3]',
     position: 'Executive Member',
     group: 'Executive Committee',
