@@ -48,6 +48,8 @@ export function getSiteConfig() {
   return SITE_CONFIG;
 }
 
+export const siteConfig = SITE_CONFIG;
+
 export function getHeroData() {
   return HERO_DATA;
 }

@@ -17,6 +17,19 @@ vi.mock('leaflet', () => {
 });
 
 vi.mock('../services/site', () => ({
+  siteConfig: {
+    associationName: 'Balangir District Wushu Association',
+    address: 'Sample Address, Balangir',
+    phone: '+91 98XXX XXXXX',
+    email: 'info@bdwa.org',
+    officeHours: '10 AM - 6 PM',
+    coordinates: { lat: 20.703463, lng: 83.466328 },
+    plusCode: 'PF38+9GP',
+    mapLink: 'https://www.google.com/maps/dir/?api=1&destination=20.703463,83.466328',
+    logo: '/assets/images/logo/bdwa-logo-256.webp',
+    footerDescription: 'Sample footer description.',
+    copyrightText: '© 2026 BDWA. All rights reserved.',
+  },
   getSiteConfig: vi.fn(() => ({
     associationName: 'Balangir District Wushu Association',
     address: 'Sample Address, Balangir',

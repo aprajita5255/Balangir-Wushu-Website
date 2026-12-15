@@ -21,19 +21,22 @@ app.use(
 );
 
 app.use(express.json({ limit: '100kb' }));
-
 app.use('/api/health', healthRouter);
 
 app.use((req, res) => {
   res.status(404).json({ status: 'error', error: 'Not found' });
 });
 
-app.use((err, req, res, _next) => {
+const errorHandler = (err, req, res, _next) => {
   console.error(err);
-  res.status(err.status || 500).json({
-    status: 'error',
-    error: err.message || 'Internal server error',
-  });
-});
+  const status = err.status || err.statusCode || 500;
+  if (status >= 500) {
+    return res.status(500).json({ status: 'error', error: 'Internal server error' });
+  }
+  res.status(status).json({ status: 'error', error: err.message });
+};
+
+app.use(errorHandler);
 
 export default app;
+export { errorHandler };
