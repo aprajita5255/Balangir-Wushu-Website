@@ -104,8 +104,7 @@ export default function MembersPage() {
             ASSOCIATION MEMBERS
           </h1>
           <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Meet the people behind Balangir District Wushu Association. Discover the leadership,
-            committee members and individuals working together to strengthen the Wushu community.
+            {getSiteConfig().membersIntro}
           </p>
         </section>
 

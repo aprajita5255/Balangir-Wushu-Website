@@ -119,6 +119,7 @@ export const DEFAULT_DOJO_EXTRAS = {
     ],
     testimonials: [
       {
+        id: 'testimonial-1',
         name: '[Sample Trainee]',
         role: 'Trainee',
         quote:

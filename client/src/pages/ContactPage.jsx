@@ -4,7 +4,7 @@ import PageShell from '../components/layout/PageShell';
 import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { getEnquiryTopics } from '../services/community';
-import { getSiteConfig, submitEnquiry } from '../services/site';
+import { getSiteConfig, submitEnquiry, getSocialLinks, getValidSocialUrl } from '../services/site';
 import { TextField } from '../components/common/TextField';
 import { ContactLocationCard } from '../components/contact/ContactLocationCard';
 import { isPublicApiEnabled } from '../config/publicApiFlag';
@@ -25,6 +25,10 @@ export default function ContactPage() {
   useDocumentTitle('Contact Us');
   const [searchParams] = useSearchParams();
   const siteConfig = getSiteConfig();
+  const socialLinks = getSocialLinks();
+  const validSocialLinks = Object.entries(socialLinks)
+    .map(([platform, url]) => ({ platform, url: getValidSocialUrl(url) }))
+    .filter((item) => item.url);
   const enquiryTopics = getEnquiryTopics();
   const topicParam = searchParams.get('topic') || '';
   const initialTopic = enquiryTopics.includes(topicParam) ? topicParam : 'General';
@@ -159,6 +163,26 @@ export default function ContactPage() {
                   </span>
                   <span>{siteConfig.officeHours}</span>
                 </div>
+                {validSocialLinks.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    <span className="text-label-md uppercase tracking-wider text-light-crimson-text dark:text-dark-crimson-text">
+                      Follow Us
+                    </span>
+                    <div className="flex gap-3 flex-wrap">
+                      {validSocialLinks.map(({ platform, url }) => (
+                        <a
+                          key={platform}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-primary/15 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          {platform.charAt(0).toUpperCase() + platform.slice(1)}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

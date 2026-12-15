@@ -7,11 +7,12 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
 import { ErrorBanner } from '../components/common/LoadingState';
 import { getEvents } from '../services/events';
+import { formatDate } from '../utils/formatDate';
 
 const STATUS_FILTERS = [
   { key: 'all', label: 'ALL' },
   { key: 'past', label: 'PAST' },
-  { key: 'present', label: 'PRESENT' },
+  { key: 'ongoing', label: 'ONGOING' },
   { key: 'upcoming', label: 'UPCOMING' },
 ];
 
@@ -19,10 +20,17 @@ export default function EventsPage() {
   useDocumentTitle('Events');
   const navigate = useNavigate();
   const { data, loading, error, reload } = useFetch(() => getEvents(), []);
-  const events = data?.events || [];
+  const events = useMemo(() => data?.events || [], [data]);
 
   const [filter, setFilter] = useState('all');
   const trackRef = useRef(null);
+
+  const eventDateText = (ev) => {
+    if (!ev.startDate) return '';
+    const start = formatDate(ev.startDate);
+    if (!ev.endDate || ev.endDate === ev.startDate) return start;
+    return `${start} – ${formatDate(ev.endDate)}`;
+  };
 
   const filtered = useMemo(() => {
     if (filter === 'all') return events;
@@ -212,7 +220,7 @@ export default function EventsPage() {
                               : 'text-light-crimson-text dark:text-dark-crimson-text'
                           }`}
                         >
-                          {ev.statusLabel}
+                          {ev.status}
                         </span>
                       </div>
                       <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
@@ -226,7 +234,7 @@ export default function EventsPage() {
                           >
                             calendar_today
                           </span>
-                          <span>{ev.dateLabel}</span>
+                          <span>{eventDateText(ev)}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span

@@ -14,7 +14,7 @@ export default function EventCalendar({ events = [] }) {
 
   const filteredEvents = useMemo(() => {
     if (statusFilter === 'Upcoming') {
-      return events.filter((e) => e.status === 'upcoming' || e.status === 'present');
+      return events.filter((e) => e.status === 'upcoming' || e.status === 'ongoing');
     }
     if (statusFilter === 'Past') {
       return events.filter((e) => e.status === 'past');

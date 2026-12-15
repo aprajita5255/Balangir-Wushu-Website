@@ -128,7 +128,7 @@ export default function AlbumDetailPage() {
         >
           {items.map((item, idx) => (
             <button
-              key={item.src + idx}
+              key={item.src}
               type="button"
               data-caption={item.caption}
               aria-label={`Open ${item.caption || item.alt}`}

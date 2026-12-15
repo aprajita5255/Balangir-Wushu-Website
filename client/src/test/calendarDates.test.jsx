@@ -135,9 +135,7 @@ describe('calendarDates utils', () => {
 
   describe('constants', () => {
     it('exports weekday names', () => {
-      expect(WEEKDAYS).toEqual([
-        'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat',
-      ]);
+      expect(WEEKDAYS).toEqual(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
     });
 
     it('exports month names', () => {

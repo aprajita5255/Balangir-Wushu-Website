@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { isSafeUrl } from '../../utils/safeUrl';
 
 export function ContactLocationCard({ siteConfig }) {
   const [mapStatus, setMapStatus] = useState('loading');
@@ -44,11 +45,27 @@ export function ContactLocationCard({ siteConfig }) {
         iconAnchor: [16, 32],
         popupAnchor: [0, -30],
       });
-      L.marker([lat, lng], { icon: pinIcon })
-        .addTo(map)
-        .bindPopup(
-          `<div style="min-width:190px;line-height:1.45;"><strong style="display:block;font-size:14px;margin-bottom:4px;">${siteConfig.associationName}</strong><span style="font-size:12px;opacity:0.85;">${siteConfig.address}</span></div>`
-        );
+
+      const popupContent = document.createElement('div');
+      popupContent.style.minWidth = '190px';
+      popupContent.style.lineHeight = '1.45';
+
+      const nameEl = document.createElement('strong');
+      nameEl.style.display = 'block';
+      nameEl.style.fontSize = '14px';
+      nameEl.style.marginBottom = '4px';
+      nameEl.textContent = siteConfig.associationName;
+
+      const addrEl = document.createElement('span');
+      addrEl.style.fontSize = '12px';
+      addrEl.style.opacity = '0.85';
+      addrEl.textContent = siteConfig.address;
+
+      popupContent.appendChild(nameEl);
+      popupContent.appendChild(addrEl);
+
+      L.marker([lat, lng], { icon: pinIcon }).addTo(map).bindPopup(popupContent);
+
       const timer = setTimeout(() => map.invalidateSize(), 200);
       return () => {
         clearTimeout(timer);
@@ -60,6 +77,8 @@ export function ContactLocationCard({ siteConfig }) {
     }
   }, [lat, lng, siteConfig]);
 
+  const mapLinkSafe = siteConfig.mapLink && isSafeUrl(siteConfig.mapLink);
+
   return (
     <div className="lg:col-span-6 rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col gap-5">
       <div className="flex items-center justify-between gap-2">
@@ -70,7 +89,7 @@ export function ContactLocationCard({ siteConfig }) {
           Plus Code: {siteConfig.plusCode}
         </span>
       </div>
-      <h2 className="font-title text-headline-sm">{siteConfig.associationName}</h2>
+      <h2 className="font-title text-title-sm">{siteConfig.associationName}</h2>
       <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
         {siteConfig.address}
       </p>
@@ -96,17 +115,19 @@ export function ContactLocationCard({ siteConfig }) {
         )}
       </div>
 
-      <a
-        href={siteConfig.mapLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-primary text-on-primary font-body text-label-lg font-medium hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary w-fit"
-      >
-        <span className="material-symbols-outlined text-lg" aria-hidden="true">
-          directions
-        </span>
-        <span>Get Directions</span>
-      </a>
+      {mapLinkSafe && (
+        <a
+          href={siteConfig.mapLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-primary text-on-primary font-body text-label-lg font-medium hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary w-fit"
+        >
+          <span className="material-symbols-outlined text-lg" aria-hidden="true">
+            directions
+          </span>
+          <span>Get Directions</span>
+        </a>
+      )}
     </div>
   );
 }

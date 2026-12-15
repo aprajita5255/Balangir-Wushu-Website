@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../../data/siteData';
+import { getSocialLinks, getValidSocialUrl } from '../../services/site';
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
+  const socialLinks = getSocialLinks();
+  const validSocialLinks = Object.entries(socialLinks)
+    .map(([platform, url]) => ({ platform, url: getValidSocialUrl(url) }))
+    .filter((item) => item.url);
 
   const handleShare = async () => {
     const shareData = {
@@ -148,6 +153,27 @@ export default function Footer() {
             </span>
             <span id="share-btn-text">{copied ? 'Link Copied!' : 'Share Website'}</span>
           </button>
+
+          {validSocialLinks.length > 0 && (
+            <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span className="text-label-md uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface">
+                Follow Us
+              </span>
+              <div className="flex gap-3 flex-wrap">
+                {validSocialLinks.map(({ platform, url }) => (
+                  <a
+                    key={platform}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-primary/15 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {platform.charAt(0).toUpperCase() + platform.slice(1)}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

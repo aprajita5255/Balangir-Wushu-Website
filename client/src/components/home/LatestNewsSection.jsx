@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CARD } from './SectionHeading';
 import { SkeletonGrid, ErrorBanner } from '../common/LoadingState';
+import { formatDate } from '../../utils/formatDate';
 
 export function LatestNewsSection({ latestNews, allNews, newsLoading, newsError, reloadNews }) {
   const newsErrorBanner = newsError ? (
@@ -39,7 +40,7 @@ export function LatestNewsSection({ latestNews, allNews, newsLoading, newsError,
                   />
                   <div className="p-5 flex flex-col gap-2 flex-1">
                     <span className="text-label-sm uppercase text-light-crimson-text dark:text-dark-crimson-text">
-                      {article.categoryLabel} · {article.publicationDate}
+                      {article.categoryLabel} · {formatDate(article.date)}
                     </span>
                     <h3 className="font-title text-title-md line-clamp-3">{article.headline}</h3>
                     <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-3">

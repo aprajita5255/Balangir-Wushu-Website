@@ -1,10 +1,4 @@
-import {
-  getMonthCells,
-  getActiveDateEvents,
-  shiftPeriod,
-  MONTH_NAMES,
-  WEEKDAYS,
-} from '../../utils/calendarDates';
+import { getMonthCells, MONTH_NAMES, WEEKDAYS } from '../../utils/calendarDates';
 import { CalendarEventInfoFrame } from './CalendarEventInfoFrame';
 
 export function CalendarMonthView({
@@ -15,7 +9,6 @@ export function CalendarMonthView({
   setHoveredDate,
 }) {
   const monthCells = getMonthCells(cursorDate, filteredEvents);
-  const activeDateEvents = getActiveDateEvents(filteredEvents, hoveredDate);
 
   return (
     <div className="lg:col-span-7 rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 flex flex-col gap-4">
@@ -89,9 +82,7 @@ export function CalendarMonthView({
               <span>{cell.day}</span>
               {hasEvents && (
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    isSelected ? 'bg-white' : 'bg-primary'
-                  }`}
+                  className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-primary'}`}
                   aria-hidden="true"
                 />
               )}

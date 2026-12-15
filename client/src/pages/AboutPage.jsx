@@ -4,7 +4,8 @@ import BackChevron from '../components/layout/BackChevron';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
 import { ErrorBanner } from '../components/common/LoadingState';
-import { getAbout } from '../services/site';
+import { getAbout, getBrochure } from '../services/site';
+import { BrochurePreview } from '../components/home';
 
 export default function AboutPage() {
   useDocumentTitle('About Us');
@@ -42,6 +43,7 @@ export default function AboutPage() {
   }
 
   const about = data?.about;
+  const brochure = getBrochure();
 
   return (
     <PageShell glowStyle="radial-gradient(circle at 90% 42%, rgba(110, 0, 0, 0.45) 0%, rgba(110, 0, 0, 0.14) 35%, rgba(0, 0, 0, 0) 68%)">
@@ -169,9 +171,9 @@ export default function AboutPage() {
                 INSIDE ASSOCIATION :
               </span>
               <div className="grid grid-cols-2 gap-4">
-                {about.insideImages.map((img, i) => (
+                {about.insideImages.map((img) => (
                   <div
-                    key={i}
+                    key={img.src}
                     className="w-full h-44 rounded-sm overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant"
                   >
                     <img
@@ -186,6 +188,9 @@ export default function AboutPage() {
             </div>
           </article>
         </section>
+
+        {/* Brochure Section */}
+        <BrochurePreview brochure={brochure} />
       </main>
     </PageShell>
   );

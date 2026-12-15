@@ -1,10 +1,18 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import NewsPage from '../pages/NewsPage.jsx';
 import EventsPage from '../pages/EventsPage.jsx';
 import { ThemeProvider } from '../context/ThemeContext.jsx';
+
+vi.mock('../utils/formatDate', async (importActual) => {
+  const actual = await importActual();
+  return {
+    ...actual,
+    todayIso: vi.fn(() => '2026-12-14'),
+  };
+});
 
 function renderPage(ui, route) {
   return render(

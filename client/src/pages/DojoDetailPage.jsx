@@ -8,6 +8,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
 import { ErrorBanner } from '../components/common/LoadingState';
 import { getDojoBySlug } from '../services/dojos';
+import { isSafeUrl } from '../utils/safeUrl';
 
 export default function DojoDetailPage() {
   const { slug } = useParams();
@@ -197,7 +198,7 @@ export default function DojoDetailPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {photoItems.map((item, idx) => (
                     <button
-                      key={idx}
+                      key={item.src}
                       type="button"
                       onClick={() => setLightboxIdx(idx)}
                       className="lightbox-trigger group relative overflow-hidden rounded-md border border-light-outline-variant dark:border-dark-outline text-left"
@@ -210,9 +211,9 @@ export default function DojoDetailPage() {
                       />
                     </button>
                   ))}
-                  {videoItems.map((vid, idx) => (
+                  {videoItems.map((vid) => (
                     <button
-                      key={`v-${idx}`}
+                      key={vid.src}
                       type="button"
                       data-video-trigger
                       onClick={() =>
@@ -249,9 +250,9 @@ export default function DojoDetailPage() {
               <div className="flex flex-col gap-3 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
                 <h2 className="font-title text-headline-sm">Community Feedback</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {mergedDojo.testimonials.map((t, idx) => (
+                  {mergedDojo.testimonials.map((t) => (
                     <article
-                      key={idx}
+                      key={t.id}
                       className="rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 flex flex-col gap-2"
                     >
                       <span className="font-headline text-2xl text-light-crimson-text dark:text-dark-crimson-text leading-none">
@@ -290,7 +291,7 @@ export default function DojoDetailPage() {
               >
                 Contact / Enquire
               </Link>
-              {mergedDojo.mapLink && (
+              {mergedDojo.mapLink && isSafeUrl(mergedDojo.mapLink) && (
                 <a
                   href={mergedDojo.mapLink}
                   target="_blank"

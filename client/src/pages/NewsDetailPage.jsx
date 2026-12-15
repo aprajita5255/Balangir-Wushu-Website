@@ -7,6 +7,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
 import { ErrorBanner } from '../components/common/LoadingState';
 import { getNewsBySlug } from '../services/news';
+import { formatDate } from '../utils/formatDate';
 
 export default function NewsDetailPage() {
   const { slug } = useParams();
@@ -114,7 +115,7 @@ export default function NewsDetailPage() {
                 {article.categoryLabel}
               </span>
               <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Published {article.publicationDate}
+                Published {formatDate(article.date)}
               </span>
             </div>
             <h1 className="font-headline text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance">
@@ -160,16 +161,16 @@ export default function NewsDetailPage() {
             {(Array.isArray(article.fullArticle)
               ? article.fullArticle
               : [article.fullArticle || article.shortSummary]
-            ).map((para, idx) => (
+            ).map((para) => (
               <p
-                key={idx}
+                key={para.id}
                 className={
-                  idx === 0
+                  para.id === 'para-1'
                     ? 'text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty'
                     : 'text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty'
                 }
               >
-                {para}
+                {para.text}
               </p>
             ))}
           </div>
@@ -221,7 +222,7 @@ export default function NewsDetailPage() {
                     className="bdwa-interactive-card rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 flex flex-col gap-2"
                   >
                     <span className="text-label-sm uppercase text-light-crimson-text dark:text-dark-crimson-text">
-                      {rel.categoryLabel} · {rel.publicationDate}
+                      {rel.categoryLabel} · {formatDate(rel.date)}
                     </span>
                     <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
                       {rel.headline}

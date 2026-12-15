@@ -6,16 +6,26 @@ import {
   getNewsCategories,
   getNewsOtherCategories,
 } from '../services/news';
+import { todayIso } from '../utils/formatDate';
 import { isPublicApiEnabled } from '../config/publicApiFlag';
 
 vi.mock('../config/publicApiFlag', () => ({
   isPublicApiEnabled: vi.fn(() => false),
 }));
 
+vi.mock('../utils/formatDate', async (importActual) => {
+  const actual = await importActual();
+  return {
+    ...actual,
+    todayIso: vi.fn(() => '2026-12-10'),
+  };
+});
+
 describe('services/news', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     vi.mocked(isPublicApiEnabled).mockReturnValue(false);
+    vi.mocked(todayIso).mockReturnValue('2026-12-10');
     vi.spyOn(publicApi, 'getNews');
     vi.spyOn(publicApi, 'getNewsBySlug');
   });

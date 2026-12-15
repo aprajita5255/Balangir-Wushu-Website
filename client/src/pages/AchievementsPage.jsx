@@ -18,7 +18,7 @@ const LEVEL_TABS = [
 export default function AchievementsPage() {
   useDocumentTitle('Achievements');
   const { data, loading, error, reload } = useFetch(() => getAchievements(), []);
-  const records = data?.achievements || [];
+  const records = useMemo(() => data?.achievements || [], [data]);
 
   const [filter, setFilter] = useState('all');
   const [selectedAch, setSelectedAch] = useState(null);

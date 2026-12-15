@@ -1,10 +1,4 @@
-import {
-  getWeekCells,
-  getActiveDateEvents,
-  shiftPeriod,
-  MONTH_NAMES,
-  WEEKDAYS,
-} from '../../utils/calendarDates';
+import { getWeekCells, MONTH_NAMES, WEEKDAYS } from '../../utils/calendarDates';
 
 export function CalendarWeekView({
   filteredEvents,
@@ -14,7 +8,6 @@ export function CalendarWeekView({
   setHoveredDate,
 }) {
   const weekCells = getWeekCells(cursorDate, filteredEvents);
-  const activeDateEvents = getActiveDateEvents(filteredEvents, hoveredDate);
 
   return (
     <div className="lg:col-span-7 rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 flex flex-col gap-4">

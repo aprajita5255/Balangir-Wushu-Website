@@ -12,6 +12,16 @@ export const SITE_CONFIG = {
   footerDescription:
     'Promoting Taolu and Sanda excellence, athlete discipline, and grassroots Wushu training across Balangir district, Odisha.',
   copyrightText: '© 2026 Balangir District Wushu Association (B.D.W.A.). All rights reserved.',
+  membersIntro:
+    'Meet the people behind Balangir District Wushu Association. Discover the leadership, committee members and individuals working together to strengthen the Wushu community.',
+  faqsIntro:
+    'Answers to common questions about Wushu, Taolu and Sanda disciplines, joining a dojo in Balangir, and participating in competitions.',
+  socialLinks: {
+    facebook: 'https://facebook.com/bdwa-sample',
+    twitter: 'https://twitter.com/bdwa-sample',
+    instagram: 'https://instagram.com/bdwa-sample',
+    youtube: 'https://youtube.com/@bdwa-sample',
+  },
 };
 
 export const HERO_DATA = {
@@ -201,3 +211,19 @@ export const PARTNERS_SPONSORS = [
     type: 'Supporting Organisation',
   },
 ];
+
+export const HOME_SECTION_VISIBILITY = {
+  hero: true,
+  quickNav: true,
+  about: true,
+  featuredEvents: true,
+  latestNews: true,
+  achievements: true,
+  featuredDojos: true,
+  partners: true,
+  gallery: true,
+  testimonials: true,
+  brochure: true,
+  faqs: true,
+  liveUpdates: true,
+};

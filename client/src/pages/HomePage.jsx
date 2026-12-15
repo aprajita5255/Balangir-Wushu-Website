@@ -10,12 +10,26 @@ import {
   AchievementsSection,
   FeaturedDojosSection,
   PartnersSection,
+  GalleryPreview,
+  TestimonialsPreview,
+  BrochurePreview,
+  FaqsPreview,
+  LiveUpdatesTicker,
 } from '../components/home';
-import { getHome, getQuickNavCards, getAboutData, getPartnersSponsors } from '../services/site';
+import {
+  getHome,
+  getQuickNavCards,
+  getAboutData,
+  getPartnersSponsors,
+  getBrochure,
+} from '../services/site';
 import { getEvents } from '../services/events';
 import { getNews } from '../services/news';
 import { getAchievements, computeMedalStats } from '../services/achievements';
 import { getDojos } from '../services/dojos';
+import { getGallery } from '../services/gallery';
+import { getTestimonials, getFaqs } from '../services/community';
+import { HOME_SECTION_VISIBILITY } from '../data/siteData';
 
 export default function HomePage() {
   useDocumentTitle('Home');
@@ -47,11 +61,38 @@ export default function HomePage() {
     reload: reloadDojos,
   } = dojosFetch;
 
+  const {
+    data: galleryData,
+    loading: galleryLoading,
+    error: galleryError,
+    reload: reloadGallery,
+  } = useFetch(() => getGallery(), []);
+
+  const {
+    data: testimonialsData,
+    loading: testimonialsLoading,
+    error: testimonialsError,
+    reload: reloadTestimonials,
+  } = useFetch(() => getTestimonials(), []);
+
+  const {
+    data: faqsData,
+    loading: faqsLoading,
+    error: faqsError,
+    reload: reloadFaqs,
+  } = useFetch(() => getFaqs(), []);
+
   const hero = heroData?.hero;
   const allEvents = eventsData?.events || [];
   const allNews = newsData?.articles || [];
   const allAchievements = achievementsData?.achievements || [];
   const allDojos = dojosData?.dojos || [];
+
+  const gallery = galleryData || {};
+  const allNotices = newsData?.notices || [];
+  const brochure = getBrochure();
+
+  const shouldShow = (key) => HOME_SECTION_VISIBILITY[key] ?? true;
 
   const stats = computeMedalStats(allAchievements);
   const featuredEvents = allEvents.filter((e) => e.featuredEvent).slice(0, 3);
@@ -78,37 +119,80 @@ export default function HomePage() {
         </div>
 
         <div className="w-full max-w-7xl mx-auto px-6 pb-16 flex flex-col gap-14">
-          <QuickNavSection quickNavCards={quickNavCards} />
-          <AboutPreviewSection aboutData={aboutData} />
-          <FeaturedEventsSection
-            featuredEvents={featuredEvents}
-            allEvents={allEvents}
-            eventsLoading={eventsLoading}
-            eventsError={eventsError}
-            reloadEvents={reloadEvents}
-          />
-          <LatestNewsSection
-            latestNews={latestNews}
-            allNews={allNews}
-            newsLoading={newsLoading}
-            newsError={newsError}
-            reloadNews={reloadNews}
-          />
-          <AchievementsSection
-            allAchievements={allAchievements}
-            stats={stats}
-            achievementsLoading={achievementsLoading}
-            achievementsError={achievementsError}
-            reloadAchievements={reloadAchievements}
-          />
-          <FeaturedDojosSection
-            featuredDojos={featuredDojos}
-            allDojos={allDojos}
-            dojosLoading={dojosLoading}
-            dojosError={dojosError}
-            reloadDojos={reloadDojos}
-          />
-          <PartnersSection partnersSponsors={partnersSponsors} />
+          {shouldShow('quickNav') && <QuickNavSection quickNavCards={quickNavCards} />}
+          {shouldShow('about') && <AboutPreviewSection aboutData={aboutData} />}
+          {shouldShow('featuredEvents') && (
+            <FeaturedEventsSection
+              featuredEvents={featuredEvents}
+              allEvents={allEvents}
+              eventsLoading={eventsLoading}
+              eventsError={eventsError}
+              reloadEvents={reloadEvents}
+            />
+          )}
+          {shouldShow('latestNews') && (
+            <LatestNewsSection
+              latestNews={latestNews}
+              allNews={allNews}
+              newsLoading={newsLoading}
+              newsError={newsError}
+              reloadNews={reloadNews}
+            />
+          )}
+          {shouldShow('achievements') && (
+            <AchievementsSection
+              allAchievements={allAchievements}
+              stats={stats}
+              achievementsLoading={achievementsLoading}
+              achievementsError={achievementsError}
+              reloadAchievements={reloadAchievements}
+            />
+          )}
+          {shouldShow('featuredDojos') && (
+            <FeaturedDojosSection
+              featuredDojos={featuredDojos}
+              allDojos={allDojos}
+              dojosLoading={dojosLoading}
+              dojosError={dojosError}
+              reloadDojos={reloadDojos}
+            />
+          )}
+          {shouldShow('partners') && <PartnersSection partnersSponsors={partnersSponsors} />}
+          {shouldShow('gallery') && (
+            <GalleryPreview
+              featuredPhotos={gallery.featuredPhotos || []}
+              albums={gallery.albums || []}
+              videos={gallery.videos || []}
+              galleryLoading={galleryLoading}
+              galleryError={galleryError}
+              reloadGallery={reloadGallery}
+            />
+          )}
+          {shouldShow('testimonials') && (
+            <TestimonialsPreview
+              testimonials={testimonialsData?.testimonials || []}
+              testimonialsLoading={testimonialsLoading}
+              testimonialsError={testimonialsError}
+              reloadTestimonials={reloadTestimonials}
+            />
+          )}
+          {shouldShow('brochure') && <BrochurePreview brochure={brochure} />}
+          {shouldShow('faqs') && (
+            <FaqsPreview
+              faqs={faqsData?.faqs || []}
+              faqsLoading={faqsLoading}
+              faqsError={faqsError}
+              reloadFaqs={reloadFaqs}
+            />
+          )}
+          {shouldShow('liveUpdates') && (
+            <LiveUpdatesTicker
+              notices={allNotices}
+              liveUpdatesLoading={newsLoading}
+              liveUpdatesError={newsError}
+              reloadLiveUpdates={reloadNews}
+            />
+          )}
         </div>
       </main>
     </PageShell>

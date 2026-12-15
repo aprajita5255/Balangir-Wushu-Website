@@ -1,5 +1,6 @@
 import { publicApi } from '../api/publicApi';
 import { isPublicApiEnabled } from '../config/publicApiFlag';
+import { isSafeUrl } from '../utils/safeUrl';
 import {
   HERO_DATA,
   QUICK_NAV_CARDS,
@@ -7,6 +8,7 @@ import {
   PARTNERS_SPONSORS,
   SITE_CONFIG,
   RECOGNITIONS_DATA,
+  BROCHURE_DATA,
 } from '../data/siteData';
 
 export async function getHome() {
@@ -47,6 +49,23 @@ export function getSiteConfig() {
 
 export function getHeroData() {
   return HERO_DATA;
+}
+
+export function getBrochure() {
+  return BROCHURE_DATA;
+}
+
+export function getSocialLinks() {
+  return SITE_CONFIG.socialLinks || {};
+}
+
+export function getValidSocialUrl(url) {
+  if (!isSafeUrl(url)) return null;
+  try {
+    return new URL(url.trim()).protocol === 'https:' ? url.trim() : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function submitEnquiry(data) {

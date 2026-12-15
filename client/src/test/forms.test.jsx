@@ -28,6 +28,8 @@ vi.mock('../services/site', () => ({
     mapLink: 'https://www.google.com/maps/dir/?api=1&destination=20.703463,83.466328',
   })),
   submitEnquiry: vi.fn(),
+  getSocialLinks: vi.fn(() => ({})),
+  getValidSocialUrl: vi.fn((url) => url),
 }));
 
 vi.mock('../services/community', () => ({

@@ -130,7 +130,7 @@ export default function GalleryPage() {
                 const opacity = abs > 2 ? 0.35 : abs === 2 ? 0.75 : abs === 1 ? 0.92 : 1;
                 return (
                   <button
-                    key={photo.src + idx}
+                    key={photo.src}
                     type="button"
                     data-index={idx}
                     data-caption={photo.caption}

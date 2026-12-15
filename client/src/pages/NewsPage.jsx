@@ -19,7 +19,7 @@ import {
 export default function NewsPage() {
   useDocumentTitle('News');
   const { data, loading, error, reload } = useFetch(() => getNews(), []);
-  const articles = data?.articles || [];
+  const articles = useMemo(() => data?.articles || [], [data]);
   const notices = data?.notices || [];
 
   const [category, setCategory] = useState('all');

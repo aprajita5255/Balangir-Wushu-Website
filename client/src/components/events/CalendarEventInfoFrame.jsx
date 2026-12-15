@@ -1,4 +1,12 @@
 import { Link } from 'react-router-dom';
+import { formatDate } from '../../utils/formatDate';
+
+const eventDateText = (ev) => {
+  if (!ev.startDate) return '';
+  const start = formatDate(ev.startDate);
+  if (!ev.endDate || ev.endDate === ev.startDate) return start;
+  return `${start} – ${formatDate(ev.endDate)}`;
+};
 
 export function CalendarEventInfoFrame({
   hoveredDate,
@@ -23,14 +31,14 @@ export function CalendarEventInfoFrame({
                 {ev.eventType}
               </span>
               <span className="text-label-sm uppercase text-light-crimson-text dark:text-dark-crimson-text">
-                {ev.statusLabel}
+                {ev.status}
               </span>
             </div>
             <h3 className="font-title text-headline-sm text-light-on-surface dark:text-dark-on-surface">
               {ev.eventName}
             </h3>
             <div className="flex flex-col gap-1 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              <span>{ev.dateLabel}</span>
+              <span>{eventDateText(ev)}</span>
               <span>{ev.venue}</span>
             </div>
             <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">

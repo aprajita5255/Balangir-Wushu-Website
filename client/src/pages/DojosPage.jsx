@@ -10,7 +10,7 @@ import { getDojos, getTownLocalities, getDistrictCentres } from '../services/doj
 export default function DojosPage() {
   useDocumentTitle('Dojos & Training Centres');
   const { data, loading, error, reload } = useFetch(() => getDojos(), []);
-  const dojos = data?.dojos || [];
+  const dojos = useMemo(() => data?.dojos || [], [data]);
 
   const [search, setSearch] = useState('');
   const [location, setLocation] = useState('');

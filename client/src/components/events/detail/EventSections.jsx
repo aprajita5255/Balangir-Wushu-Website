@@ -1,3 +1,61 @@
+import { Link } from 'react-router-dom';
+import { formatDate } from '../../../utils/formatDate';
+
+const eventDateText = (ev) => {
+  if (!ev.startDate) return '';
+  const start = formatDate(ev.startDate);
+  if (!ev.endDate || ev.endDate === ev.startDate) return start;
+  return `${start} – ${formatDate(ev.endDate)}`;
+};
+
+export function EventNavLinks({ event, subEvents, gallery }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <Link
+        to="/events"
+        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-light-on-surface dark:text-dark-on-surface font-body text-label-md font-medium hover:bg-primary/15 hover:border-primary transition-colors duration-state-change w-fit"
+      >
+        <span className="material-symbols-outlined text-base" aria-hidden="true">
+          arrow_back
+        </span>
+        <span>Back to All Events</span>
+      </Link>
+      <div className="flex flex-wrap items-center gap-2">
+        <a
+          href="#overview"
+          className="px-3.5 py-1 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-sm uppercase tracking-wider hover:bg-primary/15"
+        >
+          About
+        </a>
+        {event.highlights?.length > 0 && (
+          <a
+            href="#highlights"
+            className="px-3.5 py-1 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-sm uppercase tracking-wider hover:bg-primary/15"
+          >
+            Highlights
+          </a>
+        )}
+        {subEvents.length > 0 && (
+          <a
+            href="#sub-events"
+            className="px-3.5 py-1 rounded-full border border-primary bg-primary/15 text-label-sm uppercase tracking-wider"
+          >
+            Sub-Events ({subEvents.length})
+          </a>
+        )}
+        {gallery.length > 0 && (
+          <a
+            href="#event-gallery"
+            className="px-3.5 py-1 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-sm uppercase tracking-wider hover:bg-primary/15"
+          >
+            Gallery
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function EventOverviewSection({ event }) {
   return (
     <section id="overview" className="flex flex-col gap-8">
@@ -10,7 +68,7 @@ export function EventOverviewSection({ event }) {
         <div className="lg:col-span-8 flex flex-col gap-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="px-3 py-1 rounded-full border border-primary bg-primary/15 text-label-sm uppercase tracking-wider w-fit">
-              {event.statusLabel}
+              {event.status}
             </span>
             <span className="px-3 py-1 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-sm uppercase tracking-wider w-fit">
               MAIN EVENT
@@ -23,18 +81,21 @@ export function EventOverviewSection({ event }) {
             <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
               About the Event
             </h2>
-            {(event.aboutEvent || [event.shortDescription]).map((p, idx) => (
-              <p
-                key={idx}
-                className={
-                  idx === 0
-                    ? 'text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty'
-                    : 'text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty'
-                }
-              >
-                {p}
-              </p>
-            ))}
+            {(event.aboutEvent || [event.shortDescription]).map((p) => {
+              const item = typeof p === 'string' ? { id: 'short', text: p } : p;
+              return (
+                <p
+                  key={item.id}
+                  className={
+                    item.id === 'para-1'
+                      ? 'text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty'
+                      : 'text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty'
+                  }
+                >
+                  {item.text}
+                </p>
+              );
+            })}
           </div>
         </div>
 
@@ -48,7 +109,7 @@ export function EventOverviewSection({ event }) {
               >
                 calendar_today
               </span>
-              <span>{event.dateLabel}</span>
+              <span>{eventDateText(event)}</span>
             </div>
             <div className="flex items-start gap-2.5">
               <span
@@ -263,10 +324,10 @@ export function RelatedEventsSection({ relatedEvents }) {
               <div className="p-6 flex flex-col gap-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="px-3 py-1 rounded-full border border-crimson-outline bg-gradient-to-b from-primary/20 via-primary/5 to-transparent text-label-sm uppercase tracking-wider">
-                    {rel.statusLabel}
+                    {rel.status}
                   </span>
                   <span className="text-body-sm text-light-crimson-text dark:text-dark-crimson-text">
-                    {rel.dateLabel}
+                    {eventDateText(rel)}
                   </span>
                 </div>
                 <h3 className="font-title text-title-lg">{rel.eventName}</h3>

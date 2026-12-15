@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { formatDate } from '../../utils/formatDate';
 
 export function NoticesStrip({ notices }) {
   if (notices.length === 0) return null;
@@ -28,7 +29,7 @@ export function NoticesStrip({ notices }) {
                   {notice.noticeType} · {notice.importance}
                 </span>
                 <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  {notice.dateIssued}
+                  {formatDate(notice.dateIssued)}
                 </span>
               </div>
               <h2 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">

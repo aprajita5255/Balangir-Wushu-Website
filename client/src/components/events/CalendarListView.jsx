@@ -1,12 +1,6 @@
-import { getActiveDateEvents } from '../../utils/calendarDates';
+import { formatDate } from '../../utils/formatDate';
 
-export function CalendarListView({
-  filteredEvents,
-  hoveredDate,
-  setHoveredDate,
-}) {
-  const activeDateEvents = getActiveDateEvents(filteredEvents, hoveredDate);
-
+export function CalendarListView({ filteredEvents, setHoveredDate }) {
   return (
     <div className="lg:col-span-7 rounded-md border border-light-outline-variant dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 flex flex-col gap-4">
       <div className="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
@@ -24,11 +18,11 @@ export function CalendarListView({
                 {ev.eventName}
               </span>
               <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                {ev.dateLabel} · {ev.venue}
+                {ev.startDate ? formatDate(ev.startDate) : ''} · {ev.venue}
               </span>
             </div>
             <span className="px-3 py-1 rounded-full border border-crimson-outline text-label-sm uppercase shrink-0">
-              {ev.statusLabel}
+              {ev.status}
             </span>
           </button>
         ))}

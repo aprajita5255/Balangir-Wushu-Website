@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { formatDate } from '../../utils/formatDate';
 
 export function FeaturedStory({ article }) {
   return (
@@ -25,7 +26,7 @@ export function FeaturedStory({ article }) {
                   {article.categoryLabel}
                 </span>
                 <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  {article.publicationDate}
+                  {formatDate(article.date)}
                 </span>
               </div>
               <h3 className="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance">
@@ -71,7 +72,7 @@ export function BriefingDispatch({ briefingArticles }) {
           >
             <div className="flex flex-col gap-1.5">
               <span className="text-label-sm uppercase text-light-crimson-text dark:text-dark-crimson-text">
-                {item.categoryLabel} · {item.publicationDate}
+                {item.categoryLabel} · {formatDate(item.date)}
               </span>
               <h4 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
                 <Link to={`/news/${item.slug}`} className="hover:underline">
@@ -116,7 +117,7 @@ export function NewsFeedArticle({ article }) {
               {article.categoryLabel}
             </span>
             <span className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              {article.publicationDate}
+              {formatDate(article.date)}
             </span>
           </div>
           <h3 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
@@ -154,7 +155,7 @@ export function ArchiveList({ archiveArticles }) {
         {archiveArticles.map((item) => (
           <article key={item.slug} className="py-4 first:pt-0 last:pb-0 flex flex-col gap-2">
             <span className="text-label-sm uppercase text-light-crimson-text dark:text-dark-crimson-text">
-              {item.categoryLabel} · {item.publicationDate}
+              {item.categoryLabel} · {formatDate(item.date)}
             </span>
             <h4 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
               <Link to={`/news/${item.slug}`} className="hover:underline">

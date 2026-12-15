@@ -6,6 +6,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useFetch } from '../hooks/useFetch';
 import { ErrorBanner } from '../components/common/LoadingState';
 import { getFaqs, getEnquiryTopics, submitQuestion } from '../services/community';
+import { getSiteConfig } from '../services/site';
 import { isPublicApiEnabled } from '../config/publicApiFlag';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -121,8 +122,7 @@ export default function FaqsPage() {
             FREQUENTLY ASKED QUESTIONS
           </h1>
           <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Answers to common questions about Wushu, Taolu and Sanda disciplines, joining a dojo in
-            Balangir, and participating in competitions.
+            {getSiteConfig().faqsIntro}
           </p>
         </section>
 
