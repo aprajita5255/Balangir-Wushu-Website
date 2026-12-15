@@ -1,5 +1,4 @@
 import { getMonthCells, MONTH_NAMES, WEEKDAYS } from '../../utils/calendarDates';
-import { CalendarEventInfoFrame } from './CalendarEventInfoFrame';
 
 export function CalendarMonthView({
   filteredEvents,

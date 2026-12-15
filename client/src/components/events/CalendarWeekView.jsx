@@ -1,4 +1,4 @@
-import { getWeekCells, MONTH_NAMES, WEEKDAYS } from '../../utils/calendarDates';
+import { getWeekCells, MONTH_NAMES } from '../../utils/calendarDates';
 
 export function CalendarWeekView({
   filteredEvents,
