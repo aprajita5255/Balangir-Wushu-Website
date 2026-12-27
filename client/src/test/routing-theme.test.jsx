@@ -83,7 +83,7 @@ describe('theme toggle and navbar', () => {
     expect(screen.getByRole('button', { name: /Switch to dark mode/i })).toBeTruthy();
   });
 
-  it('keeps Admin Login as a disabled visual placeholder', () => {
+  it('renders Admin Login button that navigates to login when unauthenticated', () => {
     render(
       <MemoryRouter>
         <ThemeProvider>
@@ -92,7 +92,7 @@ describe('theme toggle and navbar', () => {
       </MemoryRouter>
     );
     const admin = screen.getByRole('button', { name: 'Admin Login' });
-    expect(admin).toBeDisabled();
-    expect(admin).toHaveAttribute('aria-disabled', 'true');
+    expect(admin).not.toBeDisabled();
+    expect(admin).toHaveAttribute('aria-label', 'Admin Login');
   });
 });

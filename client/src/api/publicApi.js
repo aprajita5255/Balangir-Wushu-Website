@@ -11,7 +11,7 @@ async function request(path, options = {}) {
 
   const payload = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const message = payload.message || `Request failed (${res.status})`;
+    const message = payload.error || payload.message || `Request failed (${res.status})`;
     const err = new Error(message);
     err.status = res.status;
     err.errors = payload.errors || null;

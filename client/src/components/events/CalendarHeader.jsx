@@ -1,6 +1,7 @@
-import { CALENDAR_CONFIG } from '../../data/eventsData';
+import { getCalendarConfig } from '../../services/events';
 
 export function CalendarHeader({ statusFilter, setStatusFilter, viewMode, setViewMode }) {
+  const calendarConfig = getCalendarConfig();
   return (
     <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div className="flex flex-col gap-2">
@@ -11,10 +12,10 @@ export function CalendarHeader({ statusFilter, setStatusFilter, viewMode, setVie
           id="event-calendar-heading"
           className="font-headline text-headline-lg-mobile md:text-headline-lg tracking-wide"
         >
-          {CALENDAR_CONFIG.calendarHeading.toUpperCase()}
+          {calendarConfig.calendarHeading.toUpperCase()}
         </h2>
         <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          {CALENDAR_CONFIG.shortInstruction}
+          {calendarConfig.shortInstruction}
         </p>
       </div>
 

@@ -81,14 +81,39 @@ npm run dev
 
 Vite serves the frontend at `http://localhost:5173`.
 
-### Backend (Milestone 2+)
+### Backend (Admin & CMS API)
 
 ```bash
 cd server
 npm run dev
 ```
 
-Requires a valid `MONGODB_URI` in `server/.env`. (Milestone 2 backend models/endpoints are not yet implemented.)
+Requires a valid `MONGODB_URI` and `JWT_SECRET` in `server/.env`.
+
+### Platform Admin Bootstrap & Password Recovery
+
+- **First-time Platform Admin bootstrap** (only when no Platform Admin exists in MongoDB):
+  ```bash
+  cd server
+  node src/seed/bootstrapPlatformAdmin.js
+  ```
+- **Platform Admin password recovery** (preserves existing user ID, role, and permissions; reads password interactively without echoing):
+  ```bash
+  cd server
+  node src/seed/recoverPlatformAdmin.js
+  ```
+- **Idempotent permissions & system roles seed**:
+  ```bash
+  cd server
+  npm run seed
+  ```
+
+### External Service Dependencies
+
+- **MongoDB Atlas**: Ensure `MONGODB_URI` is set in `server/.env` and your current IP address is whitelisted in MongoDB Atlas Network Access.
+- **JWT**: Set a strong `JWT_SECRET` in `server/.env` (required; no hardcoded fallback).
+- **SMTP** (optional, required for Forgot Password emails): Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM` in `server/.env`.
+- **Cloudinary** (optional, required for Admin media uploads): Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in `server/.env`.
 
 ## Quality Checks, Linting, Formatting & Testing
 

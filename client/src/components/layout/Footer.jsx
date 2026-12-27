@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { SITE_CONFIG } from '../../data/siteData';
-import { getSocialLinks, getValidSocialUrl } from '../../services/site';
+import { getSiteConfig, getSocialLinks, getValidSocialUrl } from '../../services/site';
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
+  const config = getSiteConfig();
   const socialLinks = getSocialLinks();
   const validSocialLinks = Object.entries(socialLinks)
     .map(([platform, url]) => ({ platform, url: getValidSocialUrl(url) }))
@@ -40,17 +40,17 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <img
-              src={SITE_CONFIG.logo}
+              src={config.logo}
               alt="BDWA Logo"
               loading="lazy"
               className="w-10 h-10 rounded-full object-cover border border-light-outline dark:border-dark-outline"
             />
             <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
-              {SITE_CONFIG.associationName}
+              {config.associationName}
             </span>
           </div>
           <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            {SITE_CONFIG.footerDescription}
+            {config.footerDescription}
           </p>
         </div>
 
@@ -137,10 +137,10 @@ export default function Footer() {
             Connect &amp; Share
           </span>
           <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            {SITE_CONFIG.address}
+            {config.address}
           </p>
           <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            {SITE_CONFIG.phone}
+            {config.phone}
           </p>
           <button
             type="button"
@@ -179,7 +179,7 @@ export default function Footer() {
 
       <div className="border-t border-light-outline-variant dark:border-dark-outline-variant py-5 px-6 text-center">
         <p className="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          {SITE_CONFIG.copyrightText}
+          {config.copyrightText}
         </p>
       </div>
     </footer>
