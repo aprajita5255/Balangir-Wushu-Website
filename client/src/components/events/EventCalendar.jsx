@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { CALENDAR_CONFIG } from '../../data/eventsData';
+import { getCalendarConfig } from '../../services/events';
+import { todayIso } from '../../utils/formatDate';
 import { CalendarHeader } from './CalendarHeader';
 import { CalendarMonthView } from './CalendarMonthView';
 import { CalendarWeekView } from './CalendarWeekView';
@@ -7,8 +8,9 @@ import { CalendarListView } from './CalendarListView';
 import { CalendarEventInfoFrame } from './CalendarEventInfoFrame';
 
 export default function EventCalendar({ events = [] }) {
-  const [viewMode, setViewMode] = useState(CALENDAR_CONFIG.startingView);
-  const [statusFilter, setStatusFilter] = useState(CALENDAR_CONFIG.startingFilter);
+  const calendarConfig = getCalendarConfig();
+  const [viewMode, setViewMode] = useState(calendarConfig.startingView);
+  const [statusFilter, setStatusFilter] = useState(calendarConfig.startingFilter);
 
   const upcomingEvents = events.filter((e) => e.status === 'upcoming');
   const sortedUpcoming = [...upcomingEvents].sort((a, b) =>
@@ -16,7 +18,7 @@ export default function EventCalendar({ events = [] }) {
   );
   const initialHoveredDate = sortedUpcoming[0] ? sortedUpcoming[0].startDate : null;
 
-  const [cursorDate, setCursorDate] = useState(() => new Date());
+  const [cursorDate, setCursorDate] = useState(() => new Date(todayIso()));
   const [hoveredDate, setHoveredDate] = useState(initialHoveredDate);
 
   const filteredEvents = useMemo(() => {
@@ -40,7 +42,7 @@ export default function EventCalendar({ events = [] }) {
     });
   };
 
-  if (!CALENDAR_CONFIG.showCalendar) return null;
+  if (!calendarConfig.showCalendar) return null;
 
   const viewProps = {
     filteredEvents,

@@ -79,3 +79,8 @@ export async function submitEnquiry(data) {
   if (isPublicApiEnabled()) return publicApi.submitEnquiry(data);
   throw new Error('API_DISABLED');
 }
+
+export async function submitQuestion(data) {
+  if (isPublicApiEnabled()) return publicApi.submitQuestion(data);
+  throw new Error('API_DISABLED');
+}

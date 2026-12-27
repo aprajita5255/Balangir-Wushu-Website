@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../../hooks/useTheme';
+import { usePublicAuth } from '../../context/AuthContext.jsx';
 import { siteConfig } from '../../services/site';
 
 const PRIMARY_LINKS = [
@@ -20,7 +21,9 @@ const MORE_LINKS = [
 
 export default function Navbar({ isHome = false }) {
   const { theme, toggleTheme } = useTheme();
+  const { isAuthenticated } = usePublicAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const [openMenuState, setOpenMenuState] = useState({ path: '', more: false, mobile: false });
 
   const moreOpen = openMenuState.path === location.pathname && openMenuState.more;
@@ -198,19 +201,23 @@ export default function Navbar({ isHome = false }) {
             </span>
           </button>
 
-          {/* Non-functional placeholder preserved per approved visual design & visitor-only scope */}
           <button
             type="button"
-            disabled
-            aria-disabled="true"
-            title="Public visitor website — admin portal not included"
+            onClick={() => {
+              if (isAuthenticated) {
+                navigate('/admin/dashboard');
+              } else {
+                navigate('/admin/login');
+              }
+            }}
+            aria-label={isAuthenticated ? 'Admin Dashboard' : 'Admin Login'}
             className={
               isHome
-                ? 'hidden sm:inline-flex items-center justify-center px-7 py-3 rounded-none bg-primary text-on-primary text-[20px] font-normal cursor-default select-none'
-                : 'hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-sm bg-primary text-on-primary text-label-lg cursor-default select-none'
+                ? 'hidden sm:inline-flex items-center justify-center px-7 py-3 rounded-none bg-primary text-on-primary text-[20px] font-normal hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+                : 'hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-sm bg-primary text-on-primary text-label-lg hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary'
             }
           >
-            Admin Login
+            {isAuthenticated ? 'Admin Dashboard' : 'Admin Login'}
           </button>
 
           <button
@@ -256,11 +263,18 @@ export default function Navbar({ isHome = false }) {
             })}
             <button
               type="button"
-              disabled
-              aria-disabled="true"
-              className="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-primary text-on-primary text-label-lg w-full cursor-default select-none"
+              onClick={() => {
+                if (isAuthenticated) {
+                  navigate('/admin/dashboard');
+                } else {
+                  navigate('/admin/login');
+                }
+                setMobileOpen(false);
+              }}
+              aria-label={isAuthenticated ? 'Admin Dashboard' : 'Admin Login'}
+              className="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-primary text-on-primary text-label-lg w-full hover:opacity-90 transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              Admin Login
+              {isAuthenticated ? 'Admin Dashboard' : 'Admin Login'}
             </button>
           </nav>
         </div>

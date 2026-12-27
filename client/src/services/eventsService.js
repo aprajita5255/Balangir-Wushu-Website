@@ -1,3 +1,5 @@
+import { publicApi } from '../api/publicApi';
+import { isPublicApiEnabled } from '../config/publicApiFlag';
 import { EVENTS_LIST } from '../data/eventsData';
 import { todayIso } from '../utils/formatDate';
 
@@ -28,4 +30,16 @@ export function getEventBySlug(slug) {
     ...event,
     status: getEventStatus(event.startDate, event.endDate),
   };
+}
+
+export async function getVisibleEventsFromApi() {
+  if (!isPublicApiEnabled()) return getVisibleEvents();
+  const res = await publicApi.getEvents();
+  return res.data?.events || [];
+}
+
+export async function getEventBySlugFromApi(slug) {
+  if (!isPublicApiEnabled()) return getEventBySlug(slug);
+  const res = await publicApi.getEventBySlug(slug);
+  return res.data?.event || null;
 }
